@@ -17,13 +17,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.boot.autoconfigure;
 
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
-
 import com.sun.star.document.UpdateDocMode;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.slf4j.Logger;
@@ -38,7 +36,6 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
-
 import org.jodconverter.core.DocumentConverter;
 import org.jodconverter.core.document.DefaultDocumentFormatRegistryInstanceHolder;
 import org.jodconverter.core.document.DocumentFormatRegistry;
@@ -50,127 +47,71 @@ import org.jodconverter.local.office.LocalOfficeManager;
 import org.jodconverter.local.office.LocalOfficeUtils;
 import org.jodconverter.local.process.ProcessManager;
 
-/** {@link EnableAutoConfiguration Auto-configuration} for JodConverter local module. */
+/**
+ * {@link EnableAutoConfiguration Auto-configuration} for JodConverter local module.
+ */
 @AutoConfiguration
 @ConditionalOnClass(LocalConverter.class)
 @ConditionalOnProperty(prefix = "jodconverter.local", name = "enabled", havingValue = "true")
 @EnableConfigurationProperties(JodConverterLocalProperties.class)
 public class JodConverterLocalAutoConfiguration {
 
-  private static final String DEFAULT_FORMATS_PATH = "classpath:document-formats.json";
-  private static final String CUSTOM_FORMATS_PATH = "classpath:custom-document-formats.json";
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(JodConverterLocalAutoConfiguration.class);
+    private static final String DEFAULT_FORMATS_PATH = "classpath:document-formats.json";
 
-  private final JodConverterLocalProperties properties;
+    private static final String CUSTOM_FORMATS_PATH = "classpath:custom-document-formats.json";
 
-  /**
-   * Creates the local autoconfiguration.
-   *
-   * @param properties The local properties.
-   */
-  public JodConverterLocalAutoConfiguration(final @NonNull JodConverterLocalProperties properties) {
-    this.properties = properties;
-  }
+    private static final Logger LOGGER = LoggerFactory.getLogger(JodConverterLocalAutoConfiguration.class);
 
-  // Creates the OfficeManager bean.
-  private OfficeManager createOfficeManager(final ProcessManager processManager) {
+    private final JodConverterLocalProperties properties;
 
-    final LocalOfficeManager.Builder builder =
-        LocalOfficeManager.builder()
-            .officeHome(properties.getOfficeHome())
-            .hostName(properties.getHostName())
-            .portNumbers(properties.getPortNumbers())
-            .pipeNames(properties.getPipeNames())
-            .workingDir(properties.getWorkingDir())
-            .templateProfileDir(properties.getTemplateProfileDir())
-            .existingProcessAction(properties.getExistingProcessAction())
-            .processTimeout(properties.getProcessTimeout())
-            .processRetryInterval(properties.getProcessRetryInterval())
-            .afterStartProcessDelay(properties.getAfterStartProcessDelay())
-            .startFailFast(properties.isStartFailFast())
-            .keepAliveOnShutdown(properties.isKeepAliveOnShutdown())
-            .taskQueueTimeout(properties.getTaskQueueTimeout())
-            .taskExecutionTimeout(properties.getTaskExecutionTimeout())
-            .maxTasksPerProcess(properties.getMaxTasksPerProcess());
-    if (StringUtils.isBlank(properties.getProcessManagerClass())) {
-      builder.processManager(processManager);
-    } else {
-      builder.processManager(properties.getProcessManagerClass());
+    /**
+     * Creates the local autoconfiguration.
+     *
+     * @param properties The local properties.
+     */
+    public JodConverterLocalAutoConfiguration(@NonNull final JodConverterLocalProperties properties) {
+        this.properties = properties;
     }
 
-    // Starts the manager
-    return builder.build();
-  }
-
-  @Bean
-  @ConditionalOnMissingBean(name = "processManager")
-  /* default */ ProcessManager processManager() {
-    return LocalOfficeUtils.findBestProcessManager();
-  }
-
-  @Bean
-  @ConditionalOnMissingBean(name = "documentFormatRegistry")
-  /* default */ DocumentFormatRegistry documentFormatRegistry(final ResourceLoader resourceLoader)
-      throws Exception {
-
-    // Load the json resource containing default document formats.
-    final String registryResourceName =
-        StringUtils.isBlank(properties.getDocumentFormatRegistry())
-            ? DEFAULT_FORMATS_PATH
-            : properties.getDocumentFormatRegistry();
-    LOGGER.debug("Loading document formats registry from resource [{}]", registryResourceName);
-    try (InputStream in = resourceLoader.getResource(registryResourceName).getInputStream()) {
-
-      // Create the registry.
-      final JsonDocumentFormatRegistry registry =
-          properties.getFormatOptions() == null
-              ? JsonDocumentFormatRegistry.create(in)
-              : JsonDocumentFormatRegistry.create(in, properties.getFormatOptions());
-
-      // Load the custom formats, if any.
-      final Resource resource = resourceLoader.getResource(CUSTOM_FORMATS_PATH);
-      if (resource.exists()) {
-        LOGGER.debug(
-            "Loading custom document formats registry from resource [{}]", CUSTOM_FORMATS_PATH);
-        registry.addRegistry(JsonDocumentFormatRegistry.create(resource.getInputStream()));
-      }
-
-      // Set as default.
-      DefaultDocumentFormatRegistryInstanceHolder.setInstance(registry);
-
-      // Return it.
-      return registry;
-    }
-  }
-
-  @Bean(name = "localOfficeManager", initMethod = "start", destroyMethod = "stop")
-  @ConditionalOnMissingBean(name = "localOfficeManager")
-  /* default */ OfficeManager localOfficeManager(final ProcessManager processManager) {
-
-    return createOfficeManager(processManager);
-  }
-
-  // Must appear after the localOfficeManager bean creation. Do not reorder this class by name.
-  @Bean
-  @ConditionalOnMissingBean(name = "localDocumentConverter")
-  @ConditionalOnBean(name = {"localOfficeManager", "documentFormatRegistry"})
-  /* default */ DocumentConverter localDocumentConverter(
-      final OfficeManager localOfficeManager, final DocumentFormatRegistry documentFormatRegistry) {
-
-    final Map<String, Object> loadProperties = new HashMap<>();
-    if (properties.isApplyDefaultLoadProperties()) {
-      loadProperties.putAll(LocalConverter.DEFAULT_LOAD_PROPERTIES);
-      if (properties.isUseUnsafeQuietUpdate()) {
-        loadProperties.put("UpdateDocMode", UpdateDocMode.QUIET_UPDATE);
-      }
+    // Creates the OfficeManager bean.
+    private OfficeManager createOfficeManager(final ProcessManager processManager) {
+        final LocalOfficeManager.Builder builder = LocalOfficeManager.builder().officeHome(properties.getOfficeHome()).hostName(properties.getHostName()).portNumbers(properties.getPortNumbers()).pipeNames(properties.getPipeNames()).workingDir(properties.getWorkingDir()).templateProfileDir(properties.getTemplateProfileDir()).existingProcessAction(properties.getExistingProcessAction()).processTimeout(properties.getProcessTimeout()).processRetryInterval(properties.getProcessRetryInterval()).afterStartProcessDelay(properties.getAfterStartProcessDelay()).startFailFast(properties.isStartFailFast()).keepAliveOnShutdown(properties.isKeepAliveOnShutdown()).taskQueueTimeout(properties.getTaskQueueTimeout()).taskExecutionTimeout(properties.getTaskExecutionTimeout()).maxTasksPerProcess(properties.getMaxTasksPerProcess());
+        if (StringUtils.isBlank(properties.getProcessManagerClass())) {
+            builder.processManager(processManager);
+        } else {
+            builder.processManager(properties.getProcessManagerClass());
+        }
+        // Starts the manager
+        return builder.build();
     }
 
-    return LocalConverter.builder()
-        .officeManager(localOfficeManager)
-        .formatRegistry(documentFormatRegistry)
-        .loadDocumentMode(properties.getLoadDocumentMode())
-        .loadProperties(loadProperties)
-        .build();
-  }
+    @Bean
+    @ConditionalOnMissingBean(name = "processManager")
+    /* default */
+    ProcessManager processManager() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Bean
+    @ConditionalOnMissingBean(name = "documentFormatRegistry")
+    /* default */
+    DocumentFormatRegistry documentFormatRegistry(final ResourceLoader resourceLoader) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Bean(name = "localOfficeManager", initMethod = "start", destroyMethod = "stop")
+    @ConditionalOnMissingBean(name = "localOfficeManager")
+    /* default */
+    OfficeManager localOfficeManager(final ProcessManager processManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    // Must appear after the localOfficeManager bean creation. Do not reorder this class by name.
+    @Bean
+    @ConditionalOnMissingBean(name = "localDocumentConverter")
+    @ConditionalOnBean(name = { "localOfficeManager", "documentFormatRegistry" })
+    /* default */
+    DocumentConverter localDocumentConverter(final OfficeManager localOfficeManager, final DocumentFormatRegistry documentFormatRegistry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

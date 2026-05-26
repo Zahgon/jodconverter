@@ -17,14 +17,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -37,73 +35,61 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 public class UnixProcessManager extends AbstractProcessManager {
 
-  private static final Pattern PS_OUTPUT_LINE =
-      Pattern.compile("^\\s*(?<Pid>\\d+)\\s+(?<CommandLine>.*)$");
+    private static final Pattern PS_OUTPUT_LINE = Pattern.compile("^\\s*(?<Pid>\\d+)\\s+(?<CommandLine>.*)$");
 
-  private String[] runAsArgs;
+    private String[] runAsArgs;
 
-  /**
-   * This class is required in order to create the default UnixProcessManager only on demand, as
-   * explained by the Initialization-on-demand holder idiom:
-   * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
-   */
-  private static class DefaultHolder { // NOPMD - Disable utility class name rule violation
-    /* default */ static final UnixProcessManager INSTANCE = new UnixProcessManager();
-  }
+    /**
+     * This class is required in order to create the default UnixProcessManager only on demand, as
+     * explained by the Initialization-on-demand holder idiom:
+     * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
+     */
+    private static class // NOPMD - Disable utility class name rule violation
+    DefaultHolder {
 
-  /**
-   * Gets the default instance of {@code UnixProcessManager}.
-   *
-   * @return The default {@code UnixProcessManager} instance.
-   */
-  public static @NonNull UnixProcessManager getDefault() {
-    return DefaultHolder.INSTANCE;
-  }
-
-  @Override
-  protected @NonNull List<@NonNull String> execute(final @NonNull String... cmdarray)
-      throws IOException {
-
-    if (runAsArgs == null) {
-      return super.execute(cmdarray);
+        /* default */
+        static final UnixProcessManager INSTANCE = new UnixProcessManager();
     }
 
-    final String[] newarray = new String[runAsArgs.length + cmdarray.length];
-    System.arraycopy(runAsArgs, 0, newarray, 0, runAsArgs.length);
-    System.arraycopy(cmdarray, 0, newarray, runAsArgs.length, cmdarray.length);
-
-    return super.execute(newarray);
-  }
-
-  @Override
-  protected @NonNull String[] getRunningProcessesCommand(final @NonNull String process) {
-
-    return new String[] {
-      "/bin/sh", "-c", "/bin/ps -e -o pid,args | /bin/grep " + process + " | /bin/grep -v grep"
-    };
-  }
-
-  @Override
-  protected @NonNull Pattern getRunningProcessLinePattern() {
-
-    return PS_OUTPUT_LINE;
-  }
-
-  @Override
-  public void kill(final @Nullable Process process, final long pid) throws IOException {
-    if (pid > PID_UNKNOWN) {
-      execute(new String[] {"/bin/kill", "-KILL", String.valueOf(pid)});
-    } else {
-      super.kill(process, pid);
+    /**
+     * Gets the default instance of {@code UnixProcessManager}.
+     *
+     * @return The default {@code UnixProcessManager} instance.
+     */
+    @NonNull
+    public static UnixProcessManager getDefault() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Sets The sudo command arguments.
-   *
-   * @param runAsArgs The sudo command arguments.
-   */
-  public void setRunAsArgs(final @NonNull String... runAsArgs) {
-    this.runAsArgs = Arrays.copyOf(runAsArgs, runAsArgs.length);
-  }
+    @Override
+    @NonNull
+    protected List<@NonNull String> execute(@NonNull final String... cmdarray) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @NonNull
+    protected String[] getRunningProcessesCommand(@NonNull final String process) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @NonNull
+    protected Pattern getRunningProcessLinePattern() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void kill(@Nullable final Process process, final long pid) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Sets The sudo command arguments.
+     *
+     * @param runAsArgs The sudo command arguments.
+     */
+    public void setRunAsArgs(@NonNull final String... runAsArgs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

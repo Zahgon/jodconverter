@@ -17,64 +17,61 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** Copies standard output and error of sub-processes to given stream pumpers. */
+/**
+ * Copies standard output and error of sub-processes to given stream pumpers.
+ */
 public class PumpStreamHandler {
 
-  private final StreamPumper outputPumper;
-  private final StreamPumper errorPumper;
+    private final StreamPumper outputPumper;
 
-  /**
-   * Construct a new {@code PumpStreamHandler}.
-   *
-   * @param outputPumper the output {@code StreamPumper}.
-   * @param errorPumper the error {@code StreamPumper}.
-   */
-  public PumpStreamHandler(
-      final @NonNull StreamPumper outputPumper, final @NonNull StreamPumper errorPumper) {
-    this.outputPumper = outputPumper;
-    this.errorPumper = errorPumper;
-  }
+    private final StreamPumper errorPumper;
 
-  /**
-   * Gets the output {@code StreamPumper}.
-   *
-   * @return The output pumper.
-   */
-  public @NonNull StreamPumper getOutputPumper() {
-    return outputPumper;
-  }
-
-  /**
-   * Gets the error {@code StreamPumper}.
-   *
-   * @return The error pumper.
-   */
-  public @NonNull StreamPumper getErrorPumper() {
-    return errorPumper;
-  }
-
-  /** Start the pumpers. */
-  public void start() {
-    outputPumper.start();
-    errorPumper.start();
-  }
-
-  /** Stop pumping the streams. */
-  public void stop() {
-    try {
-      outputPumper.join();
-    } catch (InterruptedException e) {
-      // ignore
+    /**
+     * Construct a new {@code PumpStreamHandler}.
+     *
+     * @param outputPumper the output {@code StreamPumper}.
+     * @param errorPumper the error {@code StreamPumper}.
+     */
+    public PumpStreamHandler(@NonNull final StreamPumper outputPumper, @NonNull final StreamPumper errorPumper) {
+        this.outputPumper = outputPumper;
+        this.errorPumper = errorPumper;
     }
-    try {
-      errorPumper.join();
-    } catch (InterruptedException e) {
-      // ignore
+
+    /**
+     * Gets the output {@code StreamPumper}.
+     *
+     * @return The output pumper.
+     */
+    @NonNull
+    public StreamPumper getOutputPumper() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    /**
+     * Gets the error {@code StreamPumper}.
+     *
+     * @return The error pumper.
+     */
+    @NonNull
+    public StreamPumper getErrorPumper() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Start the pumpers.
+     */
+    public void start() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Stop pumping the streams.
+     */
+    public void stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

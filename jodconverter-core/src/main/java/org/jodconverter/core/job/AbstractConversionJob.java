@@ -17,11 +17,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.job;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.document.DocumentFormat;
 import org.jodconverter.core.office.OfficeException;
 import org.jodconverter.core.util.AssertUtils;
@@ -31,43 +29,37 @@ import org.jodconverter.core.util.AssertUtils;
  *
  * @see org.jodconverter.core.job.ConversionJob
  */
-public abstract class AbstractConversionJob
-    implements ConversionJobWithOptionalTargetFormatUnspecified {
+public abstract class AbstractConversionJob implements ConversionJobWithOptionalTargetFormatUnspecified {
 
-  protected final AbstractSourceDocumentSpecs source;
-  protected final AbstractTargetDocumentSpecs target;
+    protected final AbstractSourceDocumentSpecs source;
 
-  protected AbstractConversionJob(
-      final @NonNull AbstractSourceDocumentSpecs source,
-      final @NonNull AbstractTargetDocumentSpecs target) {
-    super();
+    protected final AbstractTargetDocumentSpecs target;
 
-    // Both arguments are required.
-    AssertUtils.notNull(source, "source must not be null");
-    AssertUtils.notNull(target, "target must not be null");
-    this.source = source;
-    this.target = target;
-  }
+    protected AbstractConversionJob(@NonNull final AbstractSourceDocumentSpecs source, @NonNull final AbstractTargetDocumentSpecs target) {
+        super();
+        // Both arguments are required.
+        AssertUtils.notNull(source, "source must not be null");
+        AssertUtils.notNull(target, "target must not be null");
+        this.source = source;
+        this.target = target;
+    }
 
-  @Override
-  public @NonNull AbstractConversionJob as(final @NonNull DocumentFormat format) {
+    @Override
+    @NonNull
+    public AbstractConversionJob as(@NonNull final DocumentFormat format) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    target.setDocumentFormat(format);
-    return this;
-  }
+    @Override
+    public final void execute() throws OfficeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public final void execute() throws OfficeException {
-
-    AssertUtils.notNull(target.getFormat(), "The target format is missing or not supported");
-    doExecute();
-  }
-
-  /**
-   * Executes the conversion and blocks until the conversion terminates. Both source and target
-   * document formats are known and valid at this point.
-   *
-   * @throws OfficeException If the conversion failed.
-   */
-  protected abstract void doExecute() throws OfficeException;
+    /**
+     * Executes the conversion and blocks until the conversion terminates. Both source and target
+     * document formats are known and valid at this point.
+     *
+     * @throws OfficeException If the conversion failed.
+     */
+    protected abstract void doExecute() throws OfficeException;
 }

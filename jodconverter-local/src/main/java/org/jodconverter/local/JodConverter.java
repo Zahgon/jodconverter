@@ -17,14 +17,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local;
 
 import java.io.File;
 import java.io.InputStream;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.job.ConversionJobWithOptionalSourceFormatUnspecified;
 
 /**
@@ -35,47 +32,45 @@ import org.jodconverter.core.job.ConversionJobWithOptionalSourceFormatUnspecifie
  * @see org.jodconverter.core.office.OfficeManager
  * @see org.jodconverter.core.office.InstalledOfficeManagerHolder
  */
-public final class JodConverter { // NOPMD - Disable utility class name rule violation
+public final class // NOPMD - Disable utility class name rule violation
+JodConverter {
 
-  /**
-   * Converts a source file stored on the local file system.
-   *
-   * @param source The conversion input as a file.
-   * @return The current conversion specification.
-   */
-  public static @NonNull ConversionJobWithOptionalSourceFormatUnspecified convert(
-      final @NonNull File source) {
+    /**
+     * Converts a source file stored on the local file system.
+     *
+     * @param source The conversion input as a file.
+     * @return The current conversion specification.
+     */
+    @NonNull
+    public static ConversionJobWithOptionalSourceFormatUnspecified convert(@NonNull final File source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return LocalConverter.make().convert(source);
-  }
+    /**
+     * Converts a source stream input stream.
+     *
+     * @param source The conversion input as an input stream.
+     * @return The current conversion specification.
+     */
+    @NonNull
+    public static ConversionJobWithOptionalSourceFormatUnspecified convert(@NonNull final InputStream source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Converts a source stream input stream.
-   *
-   * @param source The conversion input as an input stream.
-   * @return The current conversion specification.
-   */
-  public static @NonNull ConversionJobWithOptionalSourceFormatUnspecified convert(
-      final @NonNull InputStream source) {
+    /**
+     * Converts a source stream input stream.
+     *
+     * @param source The conversion input as an input stream.
+     * @param closeStream Whether the {@link InputStream} is closed after the conversion terminates.
+     * @return The current conversion specification.
+     */
+    @NonNull
+    public static ConversionJobWithOptionalSourceFormatUnspecified convert(@NonNull final InputStream source, final boolean closeStream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return LocalConverter.make().convert(source);
-  }
-
-  /**
-   * Converts a source stream input stream.
-   *
-   * @param source The conversion input as an input stream.
-   * @param closeStream Whether the {@link InputStream} is closed after the conversion terminates.
-   * @return The current conversion specification.
-   */
-  public static @NonNull ConversionJobWithOptionalSourceFormatUnspecified convert(
-      final @NonNull InputStream source, final boolean closeStream) {
-
-    return LocalConverter.make().convert(source, closeStream);
-  }
-
-  // Suppresses default constructor, ensuring non-instantiability.
-  private JodConverter() {
-    throw new AssertionError("Utility class must not be instantiated");
-  }
+    // Suppresses default constructor, ensuring non-instantiability.
+    private JodConverter() {
+        throw new AssertionError("Utility class must not be instantiated");
+    }
 }

@@ -17,41 +17,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.office.AbstractRetryable;
 import org.jodconverter.core.office.TemporaryException;
 
-/** Performs a connection to an office process. */
+/**
+ * Performs a connection to an office process.
+ */
 public class ConnectRetryable extends AbstractRetryable<OfficeConnectionException> {
 
-  private final OfficeConnection connection;
+    private final OfficeConnection connection;
 
-  /**
-   * Creates a new instance of the class for the specified process and connection.
-   *
-   * @param connection The office connection to connect.
-   */
-  public ConnectRetryable(final @NonNull OfficeConnection connection) {
-    super();
-
-    this.connection = connection;
-  }
-
-  @Override
-  protected void attempt() throws TemporaryException {
-
-    try {
-      // Try to connect
-      connection.connect();
-
-    } catch (OfficeConnectionException ex) {
-
-      // Throw a TemporaryException
-      throw new TemporaryException(ex);
+    /**
+     * Creates a new instance of the class for the specified process and connection.
+     *
+     * @param connection The office connection to connect.
+     */
+    public ConnectRetryable(@NonNull final OfficeConnection connection) {
+        super();
+        this.connection = connection;
     }
-  }
+
+    @Override
+    protected void attempt() throws TemporaryException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

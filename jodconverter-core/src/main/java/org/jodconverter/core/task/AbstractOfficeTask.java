@@ -17,11 +17,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.task;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.job.SourceDocumentSpecs;
 
 /**
@@ -31,21 +29,21 @@ import org.jodconverter.core.job.SourceDocumentSpecs;
  */
 public abstract class AbstractOfficeTask implements OfficeTask {
 
-  protected final SourceDocumentSpecs source;
+    protected final SourceDocumentSpecs source;
 
-  /**
-   * Creates a new task with the specified source document.
-   *
-   * @param source The source specifications of the document.
-   */
-  public AbstractOfficeTask(final @NonNull SourceDocumentSpecs source) {
-    super();
+    /**
+     * Creates a new task with the specified source document.
+     *
+     * @param source The source specifications of the document.
+     */
+    public AbstractOfficeTask(@NonNull final SourceDocumentSpecs source) {
+        super();
+        this.source = source;
+    }
 
-    this.source = source;
-  }
-
-  @Override
-  public @NonNull String toString() {
-    return getClass().getSimpleName() + "{" + "source=" + source + '}';
-  }
+    @Override
+    @NonNull
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

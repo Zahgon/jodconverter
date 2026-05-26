@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.document;
 
 import java.io.IOException;
@@ -26,12 +25,10 @@ import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Map;
-
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.document.DocumentFormat.Builder;
 import org.jodconverter.core.util.IOUtils;
 
@@ -41,103 +38,79 @@ import org.jodconverter.core.util.IOUtils;
  */
 public class JsonDocumentFormatRegistry extends SimpleDocumentFormatRegistry {
 
-  /**
-   * Creates a JsonDocumentFormatRegistry from the given InputStream.
-   *
-   * @param source The InputStream (JSON format) containing the DocumentFormat collection.
-   * @return The created JsonDocumentFormatRegistry.
-   * @throws IOException If an I/O error occurs.
-   */
-  public static JsonDocumentFormatRegistry create(final @NonNull InputStream source)
-      throws IOException {
+    /**
+     * Creates a JsonDocumentFormatRegistry from the given InputStream.
+     *
+     * @param source The InputStream (JSON format) containing the DocumentFormat collection.
+     * @return The created JsonDocumentFormatRegistry.
+     * @throws IOException If an I/O error occurs.
+     */
+    public static JsonDocumentFormatRegistry create(@NonNull final InputStream source) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return create(IOUtils.toString(source, StandardCharsets.UTF_8));
-  }
+    /**
+     * Creates a JsonDocumentFormatRegistry from the given InputStream.
+     *
+     * @param source The InputStream (JSON format) containing the DocumentFormat collection.
+     * @param customProperties Custom properties applied when loading or storing documents.
+     * @return The created JsonDocumentFormatRegistry.
+     * @throws IOException If an I/O error occurs.
+     */
+    public static JsonDocumentFormatRegistry create(@NonNull final InputStream source, @NonNull final Map<@NonNull String, @NonNull DocumentFormatProperties> customProperties) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a JsonDocumentFormatRegistry from the given InputStream.
-   *
-   * @param source The InputStream (JSON format) containing the DocumentFormat collection.
-   * @param customProperties Custom properties applied when loading or storing documents.
-   * @return The created JsonDocumentFormatRegistry.
-   * @throws IOException If an I/O error occurs.
-   */
-  public static JsonDocumentFormatRegistry create(
-      final @NonNull InputStream source,
-      final @NonNull Map<@NonNull String, @NonNull DocumentFormatProperties> customProperties)
-      throws IOException {
+    /**
+     * Creates a JsonDocumentFormatRegistry from the given source.
+     *
+     * @param source The string (JSON format) containing the DocumentFormat collection.
+     * @return The created JsonDocumentFormatRegistry.
+     */
+    public static JsonDocumentFormatRegistry create(@NonNull final String source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return create(IOUtils.toString(source, StandardCharsets.UTF_8), customProperties);
-  }
+    /**
+     * Creates a JsonDocumentFormatRegistry from the given source.
+     *
+     * @param source The string (JSON format) containing the DocumentFormat collection.
+     * @param customProperties Custom properties applied when loading or storing documents.
+     * @return The created JsonDocumentFormatRegistry.
+     */
+    public static JsonDocumentFormatRegistry create(@NonNull final String source, @NonNull final Map<@NonNull String, @NonNull DocumentFormatProperties> customProperties) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a JsonDocumentFormatRegistry from the given source.
-   *
-   * @param source The string (JSON format) containing the DocumentFormat collection.
-   * @return The created JsonDocumentFormatRegistry.
-   */
-  public static JsonDocumentFormatRegistry create(final @NonNull String source) {
+    /**
+     * Creates a new instance of the class.
+     */
+    protected JsonDocumentFormatRegistry() {
+        super();
+    }
 
-    final JsonDocumentFormatRegistry registry = new JsonDocumentFormatRegistry();
-    registry.readJsonArray(source, null);
-    return registry;
-  }
-
-  /**
-   * Creates a JsonDocumentFormatRegistry from the given source.
-   *
-   * @param source The string (JSON format) containing the DocumentFormat collection.
-   * @param customProperties Custom properties applied when loading or storing documents.
-   * @return The created JsonDocumentFormatRegistry.
-   */
-  public static JsonDocumentFormatRegistry create(
-      final @NonNull String source,
-      final @NonNull Map<@NonNull String, @NonNull DocumentFormatProperties> customProperties) {
-
-    final JsonDocumentFormatRegistry registry = new JsonDocumentFormatRegistry();
-    registry.readJsonArray(source, customProperties);
-    return registry;
-  }
-
-  /** Creates a new instance of the class. */
-  protected JsonDocumentFormatRegistry() {
-    super();
-  }
-
-  // Fill the registry from the given JSON source
-  private void readJsonArray(
-      final String source, final Map<String, DocumentFormatProperties> customProperties) {
-
-    final GsonBuilder gsonBuilder = new GsonBuilder();
-    gsonBuilder.registerTypeAdapter(
-        DocumentFormat.class, new DocumentFormat.DocumentFormatInstanceCreator());
-    final Gson gson = gsonBuilder.create();
-
-    // Deserialization
-    final Type collectionType = new TypeToken<Collection<DocumentFormat>>() {}.getType();
-    final Collection<DocumentFormat> formats = gson.fromJson(source, collectionType);
-
-    // Fill the registry with loaded formats. Note that we have to use
-    // the constructor in order top create read-only formats.
-    formats.stream()
-        .map(
-            fmt -> {
-              if (customProperties == null || !customProperties.containsKey(fmt.getExtension())) {
+    // Fill the registry from the given JSON source
+    private void readJsonArray(final String source, final Map<String, DocumentFormatProperties> customProperties) {
+        final GsonBuilder gsonBuilder = new GsonBuilder();
+        gsonBuilder.registerTypeAdapter(DocumentFormat.class, new DocumentFormat.DocumentFormatInstanceCreator());
+        final Gson gson = gsonBuilder.create();
+        // Deserialization
+        final Type collectionType = new TypeToken<Collection<DocumentFormat>>() {
+        }.getType();
+        final Collection<DocumentFormat> formats = gson.fromJson(source, collectionType);
+        // Fill the registry with loaded formats. Note that we have to use
+        // the constructor in order top create read-only formats.
+        formats.stream().map(fmt -> {
+            if (customProperties == null || !customProperties.containsKey(fmt.getExtension())) {
                 return DocumentFormat.unmodifiableCopy(fmt);
-              }
-              final DocumentFormatProperties props = customProperties.get(fmt.getExtension());
-              final Builder builder = DocumentFormat.builder().from(fmt).unmodifiable(true);
-              // Add custom load/store properties.
-              props.getLoad().forEach(builder::loadProperty);
-              props
-                  .getStore()
-                  .forEach(
-                      (family, storeProps) ->
-                          storeProps.forEach(
-                              (name, value) -> builder.storeProperty(family, name, value)));
-              // Build the format.
-              return builder.build();
-            })
-        .forEach(this::addFormat);
-  }
+            }
+            final DocumentFormatProperties props = customProperties.get(fmt.getExtension());
+            final Builder builder = DocumentFormat.builder().from(fmt).unmodifiable(true);
+            // Add custom load/store properties.
+            props.getLoad().forEach(builder::loadProperty);
+            props.getStore().forEach((family, storeProps) -> storeProps.forEach((name, value) -> builder.storeProperty(family, name, value)));
+            // Build the format.
+            return builder.build();
+        }).forEach(this::addFormat);
+    }
 }

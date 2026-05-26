@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.office;
 
 import org.slf4j.Logger;
@@ -29,87 +28,57 @@ import org.slf4j.LoggerFactory;
  */
 public abstract class AbstractRetryable<T extends Throwable> {
 
-  private static final long NO_SLEEP = 0L;
+    private static final long NO_SLEEP = 0L;
 
-  private final Logger logger = LoggerFactory.getLogger(getClass());
+    private final Logger logger = LoggerFactory.getLogger(getClass());
 
-  /** Initializes a new instance of the class. */
-  protected AbstractRetryable() {
-    super();
-  }
-
-  /**
-   * Attempt to execute the task, once.
-   *
-   * @throws TemporaryException For an error condition that can be temporary - i.e., retrying later
-   *     could be successful
-   * @throws T For all other error conditions
-   */
-  protected abstract void attempt() throws TemporaryException, T;
-
-  /**
-   * Executes the task without a starting delay.
-   *
-   * @param interval The interval between each task execution attempt.
-   * @param timeout The timeout after which we won't try again to execute the task.
-   * @throws RetryTimeoutException If this Retryable fails to complete its task in the given time.
-   * @throws T For all other error conditions.
-   */
-  public void execute(final long interval, final long timeout) throws RetryTimeoutException, T {
-
-    execute(NO_SLEEP, interval, timeout);
-  }
-
-  /**
-   * Executes the task without a starting delay.
-   *
-   * @param delay An initial delay to wait for before the first attempt.
-   * @param interval The interval between each task execution attempt.
-   * @param timeout The timeout after which we won't try again to execute the task.
-   * @throws RetryTimeoutException If this Retryable fails to complete its task in the given time.
-   * @throws T For all other error conditions.
-   */
-  public void execute(final long delay, final long interval, final long timeout)
-      throws RetryTimeoutException, T {
-
-    final long start = System.currentTimeMillis();
-    int attempt = 0;
-
-    if (delay > NO_SLEEP) {
-      sleep(delay);
+    /**
+     * Initializes a new instance of the class.
+     */
+    protected AbstractRetryable() {
+        super();
     }
 
-    while (true) {
-      attempt++;
-      try {
-        logger.debug("Execution attempt #{}", attempt);
-        attempt();
-        logger.debug("Execution succeeded on attempt #{}", attempt);
-        return;
-      } catch (TemporaryException temporaryException) {
-        if (System.currentTimeMillis() - start < timeout) {
-          if (interval > NO_SLEEP) {
-            logger.debug(
-                "Execution attempt #{} failed, retrying after sleep of {} ms", attempt, interval);
-            sleep(interval);
-          } else {
-            logger.debug("Execution attempt #{} failed, retrying without sleep", attempt);
-          }
-        } else {
-          logger.debug("Execution failed on attempt #{}", attempt);
-          throw new RetryTimeoutException( // NOPMD - Only cause is relevant
-              temporaryException.getCause());
+    /**
+     * Attempt to execute the task, once.
+     *
+     * @throws TemporaryException For an error condition that can be temporary - i.e., retrying later
+     *     could be successful
+     * @throws T For all other error conditions
+     */
+    protected abstract void attempt() throws TemporaryException, T;
+
+    /**
+     * Executes the task without a starting delay.
+     *
+     * @param interval The interval between each task execution attempt.
+     * @param timeout The timeout after which we won't try again to execute the task.
+     * @throws RetryTimeoutException If this Retryable fails to complete its task in the given time.
+     * @throws T For all other error conditions.
+     */
+    public void execute(final long interval, final long timeout) throws RetryTimeoutException, T {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Executes the task without a starting delay.
+     *
+     * @param delay An initial delay to wait for before the first attempt.
+     * @param interval The interval between each task execution attempt.
+     * @param timeout The timeout after which we won't try again to execute the task.
+     * @throws RetryTimeoutException If this Retryable fails to complete its task in the given time.
+     * @throws T For all other error conditions.
+     */
+    public void execute(final long delay, final long interval, final long timeout) throws RetryTimeoutException, T {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private void sleep(final long millis) throws RetryTimeoutException {
+        try {
+            Thread.sleep(millis);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new RetryTimeoutException(ex);
         }
-      }
     }
-  }
-
-  private void sleep(final long millis) throws RetryTimeoutException {
-    try {
-      Thread.sleep(millis);
-    } catch (InterruptedException ex) {
-      Thread.currentThread().interrupt();
-      throw new RetryTimeoutException(ex);
-    }
-  }
 }

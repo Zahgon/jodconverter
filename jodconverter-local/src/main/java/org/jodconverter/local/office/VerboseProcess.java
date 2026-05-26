@@ -17,69 +17,56 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office;
 
 import java.util.Objects;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.jodconverter.local.process.PumpStreamHandler;
 import org.jodconverter.local.process.StreamPumper;
 
-/** Wrapper class for a process we want to redirect the output and error stream. */
+/**
+ * Wrapper class for a process we want to redirect the output and error stream.
+ */
 class VerboseProcess {
 
-  private static final Logger LOGGER = LoggerFactory.getLogger(VerboseProcess.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(VerboseProcess.class);
 
-  private final Process process;
-  private final PumpStreamHandler streamHandler;
+    private final Process process;
 
-  /**
-   * Creates a new wrapper for the given process.
-   *
-   * @param process The process for which the wrapper is created.
-   */
-  /* default */ VerboseProcess(final Process process) {
-    super();
+    private final PumpStreamHandler streamHandler;
 
-    Objects.requireNonNull(process, "process must not be null");
-
-    this.process = process;
-
-    streamHandler =
-        new PumpStreamHandler(
-            new StreamPumper(process.getInputStream(), LOGGER::info),
-            new StreamPumper(process.getErrorStream(), LOGGER::error));
-    streamHandler.start();
-  }
-
-  /**
-   * Gets the process for this wrapper.
-   *
-   * @return The process.
-   */
-  /* default */ Process getProcess() {
-    return process;
-  }
-
-  /**
-   * Gets the exit code for the process.
-   *
-   * @return The exit code of the process, or null if not terminated yet.
-   */
-  /* default */ Integer getExitCode() {
-
-    try {
-      final int exitValue = process.exitValue();
-      streamHandler.stop();
-      LOGGER.trace("Process has been terminated with exit value {}", exitValue);
-      return exitValue;
-
-    } catch (IllegalThreadStateException ex) {
-      LOGGER.trace("Could not get exit value; the process is running");
-      return null;
+    /**
+     * Creates a new wrapper for the given process.
+     *
+     * @param process The process for which the wrapper is created.
+     */
+    /* default */
+    VerboseProcess(final Process process) {
+        super();
+        Objects.requireNonNull(process, "process must not be null");
+        this.process = process;
+        streamHandler = new PumpStreamHandler(new StreamPumper(process.getInputStream(), LOGGER::info), new StreamPumper(process.getErrorStream(), LOGGER::error));
+        streamHandler.start();
     }
-  }
+
+    /**
+     * Gets the process for this wrapper.
+     *
+     * @return The process.
+     */
+    /* default */
+    Process getProcess() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the exit code for the process.
+     *
+     * @return The exit code of the process, or null if not terminated yet.
+     */
+    /* default */
+    Integer getExitCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

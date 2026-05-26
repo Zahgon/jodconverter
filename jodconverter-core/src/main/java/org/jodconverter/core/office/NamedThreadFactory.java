@@ -17,48 +17,46 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.office;
 
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** A ThreadFactory that allows for custom thread names. */
+/**
+ * A ThreadFactory that allows for custom thread names.
+ */
 public class NamedThreadFactory implements ThreadFactory {
 
-  private static final AtomicInteger THREAD_INDEX = new AtomicInteger(0);
+    private static final AtomicInteger THREAD_INDEX = new AtomicInteger(0);
 
-  private final String basename;
-  private final boolean daemon;
+    private final String basename;
 
-  /**
-   * Creates a new instance of the factory.
-   *
-   * @param basename Basename of a new tread created by this factory.
-   */
-  public NamedThreadFactory(final @NonNull String basename) {
-    this(basename, true);
-  }
+    private final boolean daemon;
 
-  /**
-   * Creates a new instance of the factory.
-   *
-   * @param basename Basename of a new tread created by this factory.
-   * @param daemon If true, marks the new thread as a daemon thread
-   */
-  public NamedThreadFactory(final @NonNull String basename, final boolean daemon) {
+    /**
+     * Creates a new instance of the factory.
+     *
+     * @param basename Basename of a new tread created by this factory.
+     */
+    public NamedThreadFactory(@NonNull final String basename) {
+        this(basename, true);
+    }
 
-    this.basename = basename;
-    this.daemon = daemon;
-  }
+    /**
+     * Creates a new instance of the factory.
+     *
+     * @param basename Basename of a new tread created by this factory.
+     * @param daemon If true, marks the new thread as a daemon thread
+     */
+    public NamedThreadFactory(@NonNull final String basename, final boolean daemon) {
+        this.basename = basename;
+        this.daemon = daemon;
+    }
 
-  @Override
-  public @NonNull Thread newThread(final @NonNull Runnable runnable) {
-
-    final Thread thread = new Thread(runnable, basename + "-" + THREAD_INDEX.getAndIncrement());
-    thread.setDaemon(daemon);
-    return thread;
-  }
+    @Override
+    @NonNull
+    public Thread newThread(@NonNull final Runnable runnable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

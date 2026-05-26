@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.boot.autoconfigure;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -29,67 +28,56 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
-
 import org.jodconverter.core.DocumentConverter;
 import org.jodconverter.core.office.OfficeManager;
 import org.jodconverter.core.util.AssertUtils;
 import org.jodconverter.remote.RemoteConverter;
 import org.jodconverter.remote.office.RemoteOfficeManager;
 
-/** {@link EnableAutoConfiguration Auto-configuration} for JodConverter remote module. */
+/**
+ * {@link EnableAutoConfiguration Auto-configuration} for JodConverter remote module.
+ */
 @AutoConfiguration
 @ConditionalOnClass(RemoteConverter.class)
 @ConditionalOnProperty(prefix = "jodconverter.remote", name = "enabled", havingValue = "true")
 @EnableConfigurationProperties(JodConverterRemoteProperties.class)
 public class JodConverterRemoteAutoConfiguration {
 
-  private final JodConverterRemoteProperties properties;
+    private final JodConverterRemoteProperties properties;
 
-  /**
-   * Creates the remote autoconfiguration.
-   *
-   * @param properties The remote properties.
-   */
-  public JodConverterRemoteAutoConfiguration(
-      final @NonNull JodConverterRemoteProperties properties) {
-    this.properties = properties;
-  }
-
-  // Creates the OfficeManager bean.
-  private OfficeManager createOfficeManager() {
-
-    AssertUtils.notNull(properties.getUrl(), "urlConnection is required");
-
-    final RemoteOfficeManager.Builder builder =
-        RemoteOfficeManager.builder()
-            .urlConnection(properties.getUrl())
-            .connectTimeout(properties.getConnectTimeout())
-            .socketTimeout(properties.getSocketTimeout())
-            .poolSize(properties.getPoolSize())
-            .workingDir(properties.getWorkingDir())
-            .taskQueueTimeout(properties.getTaskQueueTimeout())
-            .taskExecutionTimeout(properties.getTaskExecutionTimeout());
-    if (properties.getSsl() != null) {
-      builder.sslConfig(properties.getSsl().sslConfig());
+    /**
+     * Creates the remote autoconfiguration.
+     *
+     * @param properties The remote properties.
+     */
+    public JodConverterRemoteAutoConfiguration(@NonNull final JodConverterRemoteProperties properties) {
+        this.properties = properties;
     }
 
-    // Starts the manager
-    return builder.build();
-  }
+    // Creates the OfficeManager bean.
+    private OfficeManager createOfficeManager() {
+        AssertUtils.notNull(properties.getUrl(), "urlConnection is required");
+        final RemoteOfficeManager.Builder builder = RemoteOfficeManager.builder().urlConnection(properties.getUrl()).connectTimeout(properties.getConnectTimeout()).socketTimeout(properties.getSocketTimeout()).poolSize(properties.getPoolSize()).workingDir(properties.getWorkingDir()).taskQueueTimeout(properties.getTaskQueueTimeout()).taskExecutionTimeout(properties.getTaskExecutionTimeout());
+        if (properties.getSsl() != null) {
+            builder.sslConfig(properties.getSsl().sslConfig());
+        }
+        // Starts the manager
+        return builder.build();
+    }
 
-  @Bean(initMethod = "start", destroyMethod = "stop")
-  @ConditionalOnMissingBean(name = "remoteOfficeManager")
-  /* default */ OfficeManager remoteOfficeManager() {
+    @Bean(initMethod = "start", destroyMethod = "stop")
+    @ConditionalOnMissingBean(name = "remoteOfficeManager")
+    /* default */
+    OfficeManager remoteOfficeManager() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return createOfficeManager();
-  }
-
-  // Must appear after the OfficeManager bean creation. Do not reorder this class by name.
-  @Bean
-  @ConditionalOnMissingBean(name = "remoteDocumentConverter")
-  @ConditionalOnBean(name = "remoteOfficeManager")
-  /* default */ DocumentConverter remoteDocumentConverter(final OfficeManager remoteOfficeManager) {
-
-    return RemoteConverter.make(remoteOfficeManager);
-  }
+    // Must appear after the OfficeManager bean creation. Do not reorder this class by name.
+    @Bean
+    @ConditionalOnMissingBean(name = "remoteDocumentConverter")
+    @ConditionalOnBean(name = "remoteOfficeManager")
+    /* default */
+    DocumentConverter remoteDocumentConverter(final OfficeManager remoteOfficeManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

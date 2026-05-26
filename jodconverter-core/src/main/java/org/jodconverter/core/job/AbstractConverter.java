@@ -17,15 +17,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.job;
 
 import java.io.File;
 import java.io.InputStream;
 import java.util.Objects;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.DocumentConverter;
 import org.jodconverter.core.document.DocumentFormat;
 import org.jodconverter.core.document.DocumentFormatRegistry;
@@ -41,122 +38,100 @@ import org.jodconverter.core.util.FileUtils;
  */
 public abstract class AbstractConverter implements DocumentConverter {
 
-  private static final boolean DEFAULT_CLOSE_STREAM = true;
+    private static final boolean DEFAULT_CLOSE_STREAM = true;
 
-  protected final OfficeManager officeManager;
+    protected final OfficeManager officeManager;
 
-  protected final DocumentFormatRegistry formatRegistry;
+    protected final DocumentFormatRegistry formatRegistry;
 
-  protected AbstractConverter(
-      final @NonNull OfficeManager officeManager,
-      final @NonNull DocumentFormatRegistry formatRegistry) {
-    super();
-
-    // Both arguments are required.
-    AssertUtils.notNull(officeManager, "officeManager must not be null");
-    AssertUtils.notNull(formatRegistry, "formatRegistry must not be null");
-    this.officeManager = officeManager;
-    this.formatRegistry = formatRegistry;
-  }
-
-  @Override
-  public @NonNull ConversionJobWithOptionalSourceFormatUnspecified convert(
-      final @NonNull File source) {
-
-    final SourceDocumentSpecsFromFile specs = new SourceDocumentSpecsFromFile(source);
-    final DocumentFormat format =
-        formatRegistry.getFormatByExtension(
-            Objects.requireNonNull(FileUtils.getExtension(source.getName())));
-    if (format != null) {
-      specs.setDocumentFormat(format);
+    protected AbstractConverter(@NonNull final OfficeManager officeManager, @NonNull final DocumentFormatRegistry formatRegistry) {
+        super();
+        // Both arguments are required.
+        AssertUtils.notNull(officeManager, "officeManager must not be null");
+        AssertUtils.notNull(formatRegistry, "formatRegistry must not be null");
+        this.officeManager = officeManager;
+        this.formatRegistry = formatRegistry;
     }
 
-    return convert(specs);
-  }
-
-  @Override
-  public @NonNull ConversionJobWithOptionalSourceFormatUnspecified convert(
-      final @NonNull InputStream source) {
-
-    return convert(source, DEFAULT_CLOSE_STREAM);
-  }
-
-  @Override
-  public @NonNull ConversionJobWithOptionalSourceFormatUnspecified convert(
-      final @NonNull InputStream source, final boolean closeStream) {
-
-    if (officeManager instanceof TemporaryFileMaker) {
-      return convert(
-          new SourceDocumentSpecsFromInputStream(
-              source, (TemporaryFileMaker) officeManager, closeStream));
+    @Override
+    @NonNull
+    public ConversionJobWithOptionalSourceFormatUnspecified convert(@NonNull final File source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    throw new IllegalStateException(
-        "An office manager must implements the TemporaryFileMaker "
-            + "interface in order to be able to convert InputStream");
-  }
 
-  /**
-   * Converts a source document using the given specifications.
-   *
-   * @param source The conversion input as document specifications.
-   * @return The current conversion specification.
-   */
-  protected abstract @NonNull AbstractConversionJobWithSourceFormatUnspecified convert(
-      @NonNull AbstractSourceDocumentSpecs source);
+    @Override
+    @NonNull
+    public ConversionJobWithOptionalSourceFormatUnspecified convert(@NonNull final InputStream source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @NonNull DocumentFormatRegistry getFormatRegistry() {
-    return formatRegistry;
-  }
-
-  /**
-   * A builder for constructing an {@link AbstractConverter}.
-   *
-   * @see AbstractConverter
-   */
-  @SuppressWarnings("unchecked")
-  public abstract static class AbstractConverterBuilder<B extends AbstractConverterBuilder<B>> {
-
-    protected OfficeManager officeManager;
-    protected DocumentFormatRegistry formatRegistry;
-
-    // Protected constructor so only subclasses can initialize an instance of this builder.
-    protected AbstractConverterBuilder() {
-      super();
+    @Override
+    @NonNull
+    public ConversionJobWithOptionalSourceFormatUnspecified convert(@NonNull final InputStream source, final boolean closeStream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Creates the converter that is specified by this builder.
+     * Converts a source document using the given specifications.
      *
-     * @return The converter that is specified by this builder.
+     * @param source The conversion input as document specifications.
+     * @return The current conversion specification.
      */
-    protected abstract @NonNull AbstractConverter build();
+    @NonNull
+    protected abstract AbstractConversionJobWithSourceFormatUnspecified convert(@NonNull AbstractSourceDocumentSpecs source);
 
-    /**
-     * Specifies the {@link OfficeManager} the converter will use to execute office tasks.
-     *
-     * @param officeManager The office manager this converter will use.
-     * @return This builder instance.
-     */
-    public @NonNull B officeManager(final @NonNull OfficeManager officeManager) {
-
-      AssertUtils.notNull(officeManager, "officeManager must not be null");
-      this.officeManager = officeManager;
-      return (B) this;
+    @Override
+    @NonNull
+    public DocumentFormatRegistry getFormatRegistry() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
-     * Specifies the {@link DocumentFormatRegistry} which contains the document formats that will be
-     * supported by this converter.
+     * A builder for constructing an {@link AbstractConverter}.
      *
-     * @param formatRegistry The registry that contains the supported formats.
-     * @return This builder instance.
+     * @see AbstractConverter
      */
-    public @NonNull B formatRegistry(final @NonNull DocumentFormatRegistry formatRegistry) {
+    @SuppressWarnings("unchecked")
+    public abstract static class AbstractConverterBuilder<B extends AbstractConverterBuilder<B>> {
 
-      AssertUtils.notNull(formatRegistry, "formatRegistry must not be null");
-      this.formatRegistry = formatRegistry;
-      return (B) this;
+        protected OfficeManager officeManager;
+
+        protected DocumentFormatRegistry formatRegistry;
+
+        // Protected constructor so only subclasses can initialize an instance of this builder.
+        protected AbstractConverterBuilder() {
+            super();
+        }
+
+        /**
+         * Creates the converter that is specified by this builder.
+         *
+         * @return The converter that is specified by this builder.
+         */
+        @NonNull
+        protected abstract AbstractConverter build();
+
+        /**
+         * Specifies the {@link OfficeManager} the converter will use to execute office tasks.
+         *
+         * @param officeManager The office manager this converter will use.
+         * @return This builder instance.
+         */
+        @NonNull
+        public B officeManager(@NonNull final OfficeManager officeManager) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+
+        /**
+         * Specifies the {@link DocumentFormatRegistry} which contains the document formats that will be
+         * supported by this converter.
+         *
+         * @param formatRegistry The registry that contains the supported formats.
+         * @return This builder instance.
+         */
+        @NonNull
+        public B formatRegistry(@NonNull final DocumentFormatRegistry formatRegistry) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-  }
 }

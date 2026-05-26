@@ -212,3 +212,7 @@ gradle-app.setting
 
 #MkDocs site
 site/
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.filter;
 
 import java.util.Arrays;
@@ -25,98 +24,82 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import com.sun.star.lang.XComponent;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-
 import org.jodconverter.core.office.OfficeContext;
 import org.jodconverter.core.office.OfficeException;
 
-/** Base class of a FilterChain. */
+/**
+ * Base class of a FilterChain.
+ */
 public abstract class AbstractFilterChain implements FilterChain {
 
-  private final boolean readOnly;
-  protected List<Filter> filters;
-  protected int pos; // to maintain the current position in the filter chain.
+    private final boolean readOnly;
 
-  /** Creates a FilterChain. */
-  public AbstractFilterChain() {
-    this(false);
-  }
+    protected List<Filter> filters;
 
-  /**
-   * Creates a FilterChain that will contain the specified filters.
-   *
-   * @param filters The filters to add to the chain.
-   */
-  public AbstractFilterChain(final @Nullable Filter... filters) {
-    this(false, filters);
-  }
+    // to maintain the current position in the filter chain.
+    protected int pos;
 
-  /**
-   * Creates a FilterChain that will contain the specified filters.
-   *
-   * @param readOnly {@code true} If the chain must be read-only (which means that no other filter
-   *     can be added to the chain), {@code false} otherwise.
-   * @param filters The filters to initially add to the chain.
-   */
-  public AbstractFilterChain(final boolean readOnly, final @Nullable Filter... filters) {
-
-    this.readOnly = readOnly;
-    this.pos = 0;
-    this.filters =
-        Arrays.stream(Optional.of(filters).orElse(new Filter[0])).collect(Collectors.toList());
-
-    if (readOnly) {
-      this.filters = Collections.unmodifiableList(this.filters);
+    /**
+     * Creates a FilterChain.
+     */
+    public AbstractFilterChain() {
+        this(false);
     }
-  }
 
-  @Override
-  public void addFilter(final @NonNull Filter filter) {
-
-    if (readOnly) {
-      throw new UnsupportedOperationException();
+    /**
+     * Creates a FilterChain that will contain the specified filters.
+     *
+     * @param filters The filters to add to the chain.
+     */
+    public AbstractFilterChain(@Nullable final Filter... filters) {
+        this(false, filters);
     }
-    filters.add(filter);
-  }
 
-  @Override
-  public void doFilter(final @NonNull OfficeContext context, final @NonNull XComponent document)
-      throws OfficeException {
-
-    // Call the next filter if there is one
-    if (pos < filters.size()) {
-      final Filter filter = filters.get(pos++);
-      doFilter(filter, context, document);
+    /**
+     * Creates a FilterChain that will contain the specified filters.
+     *
+     * @param readOnly {@code true} If the chain must be read-only (which means that no other filter
+     *     can be added to the chain), {@code false} otherwise.
+     * @param filters The filters to initially add to the chain.
+     */
+    public AbstractFilterChain(final boolean readOnly, @Nullable final Filter... filters) {
+        this.readOnly = readOnly;
+        this.pos = 0;
+        this.filters = Arrays.stream(Optional.of(filters).orElse(new Filter[0])).collect(Collectors.toList());
+        if (readOnly) {
+            this.filters = Collections.unmodifiableList(this.filters);
+        }
     }
-  }
 
-  /**
-   * Causes the specified filter to be invoked.
-   *
-   * @param filter The filter to execute.
-   * @param context The context in use to pass along the chain.
-   * @param document The document being converted to pass along the chain.
-   * @throws OfficeException If an error occurs processing the filter.
-   */
-  protected void doFilter(
-      final @NonNull Filter filter,
-      final @NonNull OfficeContext context,
-      final @NonNull XComponent document)
-      throws OfficeException {
-
-    try {
-      filter.doFilter(context, document, this);
-    } catch (Exception ex) {
-      throw new OfficeException("Could not apply filter " + filter.getClass().getName() + ".", ex);
+    @Override
+    public void addFilter(@NonNull final Filter filter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /** Resets the position in the filter chain to 0, making the chain reusable. */
-  public void reset() {
+    @Override
+    public void doFilter(@NonNull final OfficeContext context, @NonNull final XComponent document) throws OfficeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    pos = 0;
-  }
+    /**
+     * Causes the specified filter to be invoked.
+     *
+     * @param filter The filter to execute.
+     * @param context The context in use to pass along the chain.
+     * @param document The document being converted to pass along the chain.
+     * @throws OfficeException If an error occurs processing the filter.
+     */
+    protected void doFilter(@NonNull final Filter filter, @NonNull final OfficeContext context, @NonNull final XComponent document) throws OfficeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Resets the position in the filter chain to 0, making the chain reusable.
+     */
+    public void reset() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

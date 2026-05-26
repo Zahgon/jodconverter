@@ -17,39 +17,40 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** {@link org.jodconverter.local.process.ProcessManager} implementation for Macos. */
+/**
+ * {@link org.jodconverter.local.process.ProcessManager} implementation for Macos.
+ */
 public class MacProcessManager extends UnixProcessManager {
 
-  /**
-   * This class is required in order to create the default MacProcessManager only on demand, as
-   * explained by the Initialization-on-demand holder idiom:
-   * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
-   */
-  private static class DefaultHolder { // NOPMD - Disable utility class name rule violation
-    /* default */ static final MacProcessManager INSTANCE = new MacProcessManager();
-  }
+    /**
+     * This class is required in order to create the default MacProcessManager only on demand, as
+     * explained by the Initialization-on-demand holder idiom:
+     * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
+     */
+    private static class // NOPMD - Disable utility class name rule violation
+    DefaultHolder {
 
-  /**
-   * Gets the default instance of {@code MacProcessManager}.
-   *
-   * @return The default {@code MacProcessManager} instance.
-   */
-  public static @NonNull MacProcessManager getDefault() {
-    return DefaultHolder.INSTANCE;
-  }
+        /* default */
+        static final MacProcessManager INSTANCE = new MacProcessManager();
+    }
 
-  @Override
-  protected @NonNull String[] getRunningProcessesCommand(final @NonNull String process) {
+    /**
+     * Gets the default instance of {@code MacProcessManager}.
+     *
+     * @return The default {@code MacProcessManager} instance.
+     */
+    @NonNull
+    public static MacProcessManager getDefault() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new String[] {
-      "/bin/bash",
-      "-c",
-      "/bin/ps -e -o pid,command | /usr/bin/grep " + process + " | /usr/bin/grep -v grep"
-    };
-  }
+    @Override
+    @NonNull
+    protected String[] getRunningProcessesCommand(@NonNull final String process) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -17,11 +17,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.job;
 
 import java.io.File;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
@@ -30,13 +28,13 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 public interface SourceDocumentSpecs extends DocumentSpecs {
 
-  /**
-   * Called when the file was consumed and is no longer required by the converter. The file must not
-   * be removed from the file system before this method is called.
-   *
-   * @param file The file that was consumed.
-   */
-  default void onConsumed(final @NonNull File file) {
-    // The default behavior is to do nothing
-  }
+    /**
+     * Called when the file was consumed and is no longer required by the converter. The file must not
+     * be removed from the file system before this method is called.
+     *
+     * @param file The file that was consumed.
+     */
+    default void onConsumed(@NonNull final File file) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

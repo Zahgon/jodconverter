@@ -17,12 +17,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import java.io.IOException;
 import java.util.regex.Pattern;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -34,63 +32,53 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 public class WindowsProcessManager extends AbstractProcessManager {
 
-  private static final Pattern PROCESS_GET_LINE =
-      Pattern.compile("^\\s*(?<CommandLine>.*?)\\s+(?<Pid>\\d+)\\s*$");
+    private static final Pattern PROCESS_GET_LINE = Pattern.compile("^\\s*(?<CommandLine>.*?)\\s+(?<Pid>\\d+)\\s*$");
 
-  /**
-   * This class is required in order to create the default WindowsProcessManager only on demand, as
-   * explained by the Initialization-on-demand holder idiom:
-   * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
-   */
-  private static class DefaultHolder { // NOPMD - Disable utility class name rule violation
-    /* default */ static final WindowsProcessManager INSTANCE = new WindowsProcessManager();
-  }
+    /**
+     * This class is required in order to create the default WindowsProcessManager only on demand, as
+     * explained by the Initialization-on-demand holder idiom:
+     * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
+     */
+    private static class // NOPMD - Disable utility class name rule violation
+    DefaultHolder {
 
-  /**
-   * Gets the default instance of {@code WindowsProcessManager}.
-   *
-   * @return The default {@code WindowsProcessManager} instance.
-   */
-  public static @NonNull WindowsProcessManager getDefault() {
-    return DefaultHolder.INSTANCE;
-  }
-
-  @Override
-  protected @NonNull String[] getRunningProcessesCommand(final @NonNull String process) {
-
-    return new String[] {
-      "cmd", "/c", "wmic process where(name like '" + process + "%') get commandline,processid"
-    };
-  }
-
-  @Override
-  protected @NonNull Pattern getRunningProcessLinePattern() {
-
-    return PROCESS_GET_LINE;
-  }
-
-  /**
-   * Gets whether the commands we need are available for a Windows OS.
-   *
-   * @return {@code true} If the required commands are available, {@code false} otherwise.
-   */
-  public boolean isUsable() {
-
-    try {
-      execute(new String[] {"wmic", "quit"});
-      execute(new String[] {"taskkill", "/?"});
-      return true;
-    } catch (IOException ioEx) {
-      return false;
+        /* default */
+        static final WindowsProcessManager INSTANCE = new WindowsProcessManager();
     }
-  }
 
-  @Override
-  public void kill(final @Nullable Process process, final long pid) throws IOException {
-    if (pid > PID_UNKNOWN) {
-      execute(new String[] {"taskkill", "/t", "/f", "/pid", String.valueOf(pid)});
-    } else {
-      super.kill(process, pid);
+    /**
+     * Gets the default instance of {@code WindowsProcessManager}.
+     *
+     * @return The default {@code WindowsProcessManager} instance.
+     */
+    @NonNull
+    public static WindowsProcessManager getDefault() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    @Override
+    @NonNull
+    protected String[] getRunningProcessesCommand(@NonNull final String process) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @NonNull
+    protected Pattern getRunningProcessLinePattern() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets whether the commands we need are available for a Windows OS.
+     *
+     * @return {@code true} If the required commands are available, {@code false} otherwise.
+     */
+    public boolean isUsable() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void kill(@Nullable final Process process, final long pid) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

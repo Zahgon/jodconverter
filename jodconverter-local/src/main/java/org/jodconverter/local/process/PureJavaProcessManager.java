@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -29,26 +28,30 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 public class PureJavaProcessManager implements ProcessManager {
 
-  /**
-   * This class is required in order to create the default PureJavaProcessManager only on demand, as
-   * explained by the Initialization-on-demand holder idiom:
-   * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
-   */
-  private static class DefaultHolder { // NOPMD - Disable utility class name rule violation
-    /* default */ static final PureJavaProcessManager INSTANCE = new PureJavaProcessManager();
-  }
+    /**
+     * This class is required in order to create the default PureJavaProcessManager only on demand, as
+     * explained by the Initialization-on-demand holder idiom:
+     * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
+     */
+    private static class // NOPMD - Disable utility class name rule violation
+    DefaultHolder {
 
-  @Override
-  public boolean canFindPid() {
-    return false;
-  }
+        /* default */
+        static final PureJavaProcessManager INSTANCE = new PureJavaProcessManager();
+    }
 
-  /**
-   * Gets the default instance of {@code PureJavaProcessManager}.
-   *
-   * @return The default {@code PureJavaProcessManager} instance.
-   */
-  public static @NonNull PureJavaProcessManager getDefault() {
-    return DefaultHolder.INSTANCE;
-  }
+    @Override
+    public boolean canFindPid() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Gets the default instance of {@code PureJavaProcessManager}.
+     *
+     * @return The default {@code PureJavaProcessManager} instance.
+     */
+    @NonNull
+    public static PureJavaProcessManager getDefault() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

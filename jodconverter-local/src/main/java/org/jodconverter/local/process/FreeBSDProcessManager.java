@@ -17,35 +17,40 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** {@link org.jodconverter.local.process.ProcessManager} implementation for FreeBSD. */
+/**
+ * {@link org.jodconverter.local.process.ProcessManager} implementation for FreeBSD.
+ */
 public class FreeBSDProcessManager extends UnixProcessManager {
 
-  /**
-   * This class is required in order to create the default FreeBSDProcessManager only on demand, as
-   * explained by the Initialization-on-demand holder idiom:
-   * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
-   */
-  private static class DefaultHolder { // NOPMD - Disable utility class name rule violation
-    /* default */ static final FreeBSDProcessManager INSTANCE = new FreeBSDProcessManager();
-  }
+    /**
+     * This class is required in order to create the default FreeBSDProcessManager only on demand, as
+     * explained by the Initialization-on-demand holder idiom:
+     * https://www.wikiwand.com/en/Initialization-on-demand_holder_idiom
+     */
+    private static class // NOPMD - Disable utility class name rule violation
+    DefaultHolder {
 
-  /**
-   * Gets the default instance of {@code FreeBSDProcessManager}.
-   *
-   * @return The default {@code FreeBSDProcessManager} instance.
-   */
-  public static @NonNull FreeBSDProcessManager getDefault() {
-    return DefaultHolder.INSTANCE;
-  }
+        /* default */
+        static final FreeBSDProcessManager INSTANCE = new FreeBSDProcessManager();
+    }
 
-  @Override
-  protected @NonNull String[] getRunningProcessesCommand(final @NonNull String process) {
+    /**
+     * Gets the default instance of {@code FreeBSDProcessManager}.
+     *
+     * @return The default {@code FreeBSDProcessManager} instance.
+     */
+    @NonNull
+    public static FreeBSDProcessManager getDefault() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new String[] {"/bin/ps", "-awwx", "-o", "pid,args"};
-  }
+    @Override
+    @NonNull
+    protected String[] getRunningProcessesCommand(@NonNull final String process) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.remote.office;
 
 import org.apache.http.client.HttpClient;
@@ -30,30 +29,31 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 public class RemoteOfficeConnection implements RemoteOfficeContext {
 
-  private final CloseableHttpClient httpClient;
-  private final RequestConfig requestConfig;
+    private final CloseableHttpClient httpClient;
 
-  /**
-   * Constructs a new connection with the specified client and URL.
-   *
-   * @param httpClient The HTTP client (already initialized) used to communicate with the
-   *     LibreOffice Online server.
-   * @param requestConfig The request configuration for the conversion.
-   */
-  public RemoteOfficeConnection(
-      final @NonNull CloseableHttpClient httpClient, final @NonNull RequestConfig requestConfig) {
+    private final RequestConfig requestConfig;
 
-    this.httpClient = httpClient;
-    this.requestConfig = requestConfig;
-  }
+    /**
+     * Constructs a new connection with the specified client and URL.
+     *
+     * @param httpClient The HTTP client (already initialized) used to communicate with the
+     *     LibreOffice Online server.
+     * @param requestConfig The request configuration for the conversion.
+     */
+    public RemoteOfficeConnection(@NonNull final CloseableHttpClient httpClient, @NonNull final RequestConfig requestConfig) {
+        this.httpClient = httpClient;
+        this.requestConfig = requestConfig;
+    }
 
-  @Override
-  public @NonNull HttpClient getHttpClient() {
-    return httpClient;
-  }
+    @Override
+    @NonNull
+    public HttpClient getHttpClient() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @NonNull RequestConfig getRequestConfig() {
-    return requestConfig;
-  }
+    @Override
+    @NonNull
+    public RequestConfig getRequestConfig() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

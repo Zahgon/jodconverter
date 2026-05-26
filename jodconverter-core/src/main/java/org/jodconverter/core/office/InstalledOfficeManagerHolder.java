@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.office;
 
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -27,41 +26,35 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * used by created {@link org.jodconverter.core.DocumentConverter} when no office manager is given
  * to the converter builder.
  */
-public final
-class InstalledOfficeManagerHolder { // NOPMD - Disable utility class name rule violation
+public final class // NOPMD - Disable utility class name rule violation
+InstalledOfficeManagerHolder {
 
-  private static OfficeManager instance;
+    private static OfficeManager instance;
 
-  /**
-   * Gets the static instance of the static holder class.
-   *
-   * @return The main default office manager.
-   */
-  public static @Nullable OfficeManager getInstance() {
-
-    synchronized (InstalledOfficeManagerHolder.class) {
-      return instance;
+    /**
+     * Gets the static instance of the static holder class.
+     *
+     * @return The main default office manager.
+     */
+    @Nullable
+    public static OfficeManager getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Sets the static instance of the static holder class.
-   *
-   * @param manager The main default office manager.
-   * @return the previous installed office manager, or {@code null} if there was no installed office
-   *     manager.
-   */
-  public static @Nullable OfficeManager setInstance(final @Nullable OfficeManager manager) {
-
-    synchronized (InstalledOfficeManagerHolder.class) {
-      final OfficeManager oldManager = instance;
-      instance = manager;
-      return oldManager;
+    /**
+     * Sets the static instance of the static holder class.
+     *
+     * @param manager The main default office manager.
+     * @return the previous installed office manager, or {@code null} if there was no installed office
+     *     manager.
+     */
+    @Nullable
+    public static OfficeManager setInstance(@Nullable final OfficeManager manager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  // Suppresses default constructor, ensuring non-instantiability.
-  private InstalledOfficeManagerHolder() {
-    throw new AssertionError("Utility class must not be instantiated");
-  }
+    // Suppresses default constructor, ensuring non-instantiability.
+    private InstalledOfficeManagerHolder() {
+        throw new AssertionError("Utility class must not be instantiated");
+    }
 }

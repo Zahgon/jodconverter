@@ -17,34 +17,35 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import java.io.InputStream;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** Copies standard output and error of sub-processes to list of lines. */
+/**
+ * Copies standard output and error of sub-processes to list of lines.
+ */
 public class LinesPumpStreamHandler extends PumpStreamHandler {
 
-  /**
-   * Construct a new {@code LinesPumpStreamHandler}.
-   *
-   * @param output The stream for output.
-   * @param error The stream for errors.
-   */
-  public LinesPumpStreamHandler(
-      final @NonNull InputStream output, final @NonNull InputStream error) {
-    super(new LinesStreamPumper(output), new LinesStreamPumper(error));
-  }
+    /**
+     * Construct a new {@code LinesPumpStreamHandler}.
+     *
+     * @param output The stream for output.
+     * @param error The stream for errors.
+     */
+    public LinesPumpStreamHandler(@NonNull final InputStream output, @NonNull final InputStream error) {
+        super(new LinesStreamPumper(output), new LinesStreamPumper(error));
+    }
 
-  @Override
-  public @NonNull LinesStreamPumper getOutputPumper() {
-    return (LinesStreamPumper) super.getOutputPumper();
-  }
+    @Override
+    @NonNull
+    public LinesStreamPumper getOutputPumper() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @NonNull LinesStreamPumper getErrorPumper() {
-    return (LinesStreamPumper) super.getErrorPumper();
-  }
+    @Override
+    @NonNull
+    public LinesStreamPumper getErrorPumper() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -17,12 +17,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.document;
 
 import java.io.IOException;
 import java.io.InputStream;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
@@ -30,65 +28,43 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * DefaultDocumentFormatRegistry} will use this holder to initialize all its {@link DocumentFormat}
  * constants.
  */
-public final
-class DefaultDocumentFormatRegistryInstanceHolder { // NOPMD - Disable class name rule violation
+public final class // NOPMD - Disable class name rule violation
+DefaultDocumentFormatRegistryInstanceHolder {
 
-  private static DocumentFormatRegistry instance;
+    private static DocumentFormatRegistry instance;
 
-  /**
-   * Gets the default {@link DocumentFormatRegistry} instance.
-   *
-   * @return The default {@link DocumentFormatRegistry}.
-   */
-  public static @NonNull DocumentFormatRegistry getInstance() {
-    synchronized (DocumentFormatRegistry.class) {
-      if (instance == null) {
-        final JsonDocumentFormatRegistry defaultRegistry = loadRegistry("/document-formats.json");
-        if (defaultRegistry == null) {
-          // It should never happen since the core module is shipped
-          // with a default document-formats.json file.
-          throw new DocumentFormatRegistryException(
-              "Could not load the default document-formats.json configuration file");
+    /**
+     * Gets the default {@link DocumentFormatRegistry} instance.
+     *
+     * @return The default {@link DocumentFormatRegistry}.
+     */
+    @NonNull
+    public static DocumentFormatRegistry getInstance() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Sets the default {@link DocumentFormatRegistry} instance.
+     *
+     * @param registry The default {@link DocumentFormatRegistry}.
+     */
+    public static void setInstance(DocumentFormatRegistry registry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private static JsonDocumentFormatRegistry loadRegistry(final String name) {
+        try (InputStream input = DefaultDocumentFormatRegistryInstanceHolder.class.getResourceAsStream(name)) {
+            if (input != null) {
+                return JsonDocumentFormatRegistry.create(input);
+            }
+        } catch (IOException ex) {
+            throw new DocumentFormatRegistryException("Could not load the configuration file: " + name, ex);
         }
-
-        // Now load the custom document formats, if any.
-        defaultRegistry.addRegistry(loadRegistry("/custom-document-formats.json"));
-
-        // Set the static instance.
-        instance = defaultRegistry;
-      }
-
-      return instance;
+        return null;
     }
-  }
 
-  /**
-   * Sets the default {@link DocumentFormatRegistry} instance.
-   *
-   * @param registry The default {@link DocumentFormatRegistry}.
-   */
-  public static void setInstance(DocumentFormatRegistry registry) {
-    synchronized (DocumentFormatRegistry.class) {
-      instance = registry;
+    // Suppresses default constructor, ensuring non-instantiability.
+    private DefaultDocumentFormatRegistryInstanceHolder() {
+        throw new AssertionError("Utility class must not be instantiated");
     }
-  }
-
-  private static JsonDocumentFormatRegistry loadRegistry(final String name) {
-
-    try (InputStream input =
-        DefaultDocumentFormatRegistryInstanceHolder.class.getResourceAsStream(name)) {
-      if (input != null) {
-        return JsonDocumentFormatRegistry.create(input);
-      }
-    } catch (IOException ex) {
-      throw new DocumentFormatRegistryException(
-          "Could not load the configuration file: " + name, ex);
-    }
-    return null;
-  }
-
-  // Suppresses default constructor, ensuring non-instantiability.
-  private DefaultDocumentFormatRegistryInstanceHolder() {
-    throw new AssertionError("Utility class must not be instantiated");
-  }
 }

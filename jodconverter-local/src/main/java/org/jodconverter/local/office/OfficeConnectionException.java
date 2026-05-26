@@ -17,63 +17,58 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.office.OfficeException;
 
-/** Exceptions thrown when a connection to an office process failed. */
+/**
+ * Exceptions thrown when a connection to an office process failed.
+ */
 public class OfficeConnectionException extends OfficeException {
-  private static final long serialVersionUID = -8746059688633528678L;
 
-  private final String connectString;
+    private static final long serialVersionUID = -8746059688633528678L;
 
-  /**
-   * Constructs a new connect exception with the specified detail message. The cause is not
-   * initialized, and may subsequently be initialized by a call to {@link #initCause}.
-   *
-   * @param message The detail message. The detail message is saved for later retrieval by the
-   *     {@link #getMessage()} method.
-   * @param connectString The connection string of the connection.
-   */
-  public OfficeConnectionException(
-      final @NonNull String message, final @NonNull String connectString) {
-    super(message);
+    private final String connectString;
 
-    this.connectString = connectString;
-  }
+    /**
+     * Constructs a new connect exception with the specified detail message. The cause is not
+     * initialized, and may subsequently be initialized by a call to {@link #initCause}.
+     *
+     * @param message The detail message. The detail message is saved for later retrieval by the
+     *     {@link #getMessage()} method.
+     * @param connectString The connection string of the connection.
+     */
+    public OfficeConnectionException(@NonNull final String message, @NonNull final String connectString) {
+        super(message);
+        this.connectString = connectString;
+    }
 
-  /**
-   * Constructs a new connect exception with the specified detail message and cause.
-   *
-   * <p>Note that the detail message associated with {@code cause} is <i>not</i> automatically
-   * incorporated in this exception's detail message.
-   *
-   * @param message The detail message (which is saved for later retrieval by the {@link
-   *     #getMessage()} method).
-   * @param connectString The connection string of the connection.
-   * @param cause The cause (which is saved for later retrieval by the {@link #getCause()} method).
-   *     (A {@code null} value is permitted, and indicates that the cause is nonexistent or
-   *     unknown.)
-   */
-  public OfficeConnectionException(
-      final @NonNull String message,
-      final @NonNull String connectString,
-      final @NonNull Throwable cause) {
-    super(message, cause);
+    /**
+     * Constructs a new connect exception with the specified detail message and cause.
+     *
+     * <p>Note that the detail message associated with {@code cause} is <i>not</i> automatically
+     * incorporated in this exception's detail message.
+     *
+     * @param message The detail message (which is saved for later retrieval by the {@link
+     *     #getMessage()} method).
+     * @param connectString The connection string of the connection.
+     * @param cause The cause (which is saved for later retrieval by the {@link #getCause()} method).
+     *     (A {@code null} value is permitted, and indicates that the cause is nonexistent or
+     *     unknown.)
+     */
+    public OfficeConnectionException(@NonNull final String message, @NonNull final String connectString, @NonNull final Throwable cause) {
+        super(message, cause);
+        this.connectString = connectString;
+    }
 
-    this.connectString = connectString;
-  }
-
-  /**
-   * Gets the connection strong of the connection.
-   *
-   * @return The connection string.
-   */
-  public @NonNull String getConnectString() {
-
-    return connectString;
-  }
+    /**
+     * Gets the connection strong of the connection.
+     *
+     * @return The connection string.
+     */
+    @NonNull
+    public String getConnectString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

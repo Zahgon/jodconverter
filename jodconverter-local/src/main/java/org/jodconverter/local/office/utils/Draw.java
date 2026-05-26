@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office.utils;
 
 import com.sun.star.lang.XComponent;
@@ -29,30 +28,31 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  * <p>Inspired by the work of Dr. Andrew Davison from the website <a
  * href="http://fivedots.coe.psu.ac.th/~ad/jlop">Java LibreOffice Programming</a>.
  */
-public final class Draw { // NOPMD - Disable utility class name rule violation
+public final class // NOPMD - Disable utility class name rule violation
+Draw {
 
-  /**
-   * Gets whether the given document is a Draw document.
-   *
-   * @param document The document to test.
-   * @return {@code true} if the document is a Draw document, {@code false} otherwise.
-   */
-  public static boolean isDraw(final @NonNull XComponent document) {
-    return Info.isDocumentType(document, Lo.DRAW_SERVICE);
-  }
+    /**
+     * Gets whether the given document is a Draw document.
+     *
+     * @param document The document to test.
+     * @return {@code true} if the document is a Draw document, {@code false} otherwise.
+     */
+    public static boolean isDraw(@NonNull final XComponent document) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets whether the given document is a Presentation document.
-   *
-   * @param document The document to test.
-   * @return {@code true} if the document is a Presentation document, {@code false} otherwise.
-   */
-  public static boolean isImpress(final @NonNull XComponent document) {
-    return Info.isDocumentType(document, Lo.IMPRESS_SERVICE);
-  }
+    /**
+     * Gets whether the given document is a Presentation document.
+     *
+     * @param document The document to test.
+     * @return {@code true} if the document is a Presentation document, {@code false} otherwise.
+     */
+    public static boolean isImpress(@NonNull final XComponent document) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  // Suppresses default constructor, ensuring non-instantiability.
-  private Draw() {
-    throw new AssertionError("Utility class must not be instantiated");
-  }
+    // Suppresses default constructor, ensuring non-instantiability.
+    private Draw() {
+        throw new AssertionError("Utility class must not be instantiated");
+    }
 }

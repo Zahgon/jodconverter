@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.document;
 
 import java.util.HashMap;
@@ -25,66 +24,52 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-
 import org.jodconverter.core.util.AssertUtils;
 
-/** A SimpleDocumentFormatRegistry contains a collection of document formats supported by office. */
+/**
+ * A SimpleDocumentFormatRegistry contains a collection of document formats supported by office.
+ */
 public class SimpleDocumentFormatRegistry implements DocumentFormatRegistry {
 
-  private final Map<String, DocumentFormat> fmtsByExtension = new HashMap<>();
-  private final Map<String, DocumentFormat> fmtsByMediaType = new HashMap<>();
+    private final Map<String, DocumentFormat> fmtsByExtension = new HashMap<>();
 
-  /**
-   * Add a new format to the registry.
-   *
-   * @param documentFormat The format to add.
-   */
-  public void addFormat(final @NonNull DocumentFormat documentFormat) {
+    private final Map<String, DocumentFormat> fmtsByMediaType = new HashMap<>();
 
-    documentFormat.getExtensions().stream()
-        .map(s -> s.toLowerCase(Locale.ROOT))
-        .forEach(ext -> fmtsByExtension.put(ext, documentFormat));
-    fmtsByMediaType.put(documentFormat.getMediaType().toLowerCase(Locale.ROOT), documentFormat);
-  }
-
-  /**
-   * Add all the formats from a registry to this registry, overwriting the existing entry.
-   *
-   * @param registry The registry to add to this registry.
-   */
-  public void addRegistry(final @Nullable SimpleDocumentFormatRegistry registry) {
-
-    if (registry != null) {
-      registry.fmtsByMediaType.values().forEach(this::addFormat);
+    /**
+     * Add a new format to the registry.
+     *
+     * @param documentFormat The format to add.
+     */
+    public void addFormat(@NonNull final DocumentFormat documentFormat) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public @Nullable DocumentFormat getFormatByExtension(final @NonNull String extension) {
+    /**
+     * Add all the formats from a registry to this registry, overwriting the existing entry.
+     *
+     * @param registry The registry to add to this registry.
+     */
+    public void addRegistry(@Nullable final SimpleDocumentFormatRegistry registry) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    AssertUtils.notNull(extension, "extension must not be null");
-    return fmtsByExtension.get(extension.toLowerCase(Locale.ROOT));
-  }
+    @Override
+    @Nullable
+    public DocumentFormat getFormatByExtension(@NonNull final String extension) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @Nullable DocumentFormat getFormatByMediaType(final @NonNull String mediaType) {
+    @Override
+    @Nullable
+    public DocumentFormat getFormatByMediaType(@NonNull final String mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    AssertUtils.notNull(mediaType, "mediaType must not be null");
-    return fmtsByMediaType.get(mediaType.toLowerCase(Locale.ROOT));
-  }
-
-  @Override
-  public @NonNull Set<@NonNull DocumentFormat> getOutputFormats(
-      final @NonNull DocumentFamily documentFamily) {
-
-    AssertUtils.notNull(documentFamily, "documentFamily must not be null");
-    // Use fmtsByMediaType since fmtsByExtension may contain the same
-    // DocumentFormat with multiple extensions (e.g.: jpg, jpeg).
-    return fmtsByMediaType.values().stream()
-        .filter(format -> format.getStoreProperties(documentFamily) != null)
-        .collect(Collectors.toSet());
-  }
+    @Override
+    @NonNull
+    public Set<@NonNull DocumentFormat> getOutputFormats(@NonNull final DocumentFamily documentFamily) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

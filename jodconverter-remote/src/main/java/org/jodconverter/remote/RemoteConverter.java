@@ -17,11 +17,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.remote;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.document.DefaultDocumentFormatRegistry;
 import org.jodconverter.core.document.DocumentFormatRegistry;
 import org.jodconverter.core.job.AbstractConversionJob;
@@ -44,113 +42,98 @@ import org.jodconverter.remote.task.RemoteConversionTask;
  */
 public final class RemoteConverter extends AbstractConverter {
 
-  /**
-   * Creates a new builder instance.
-   *
-   * @return A new builder instance.
-   */
-  public static @NonNull Builder builder() {
-    return new Builder();
-  }
+    /**
+     * Creates a new builder instance.
+     *
+     * @return A new builder instance.
+     */
+    @NonNull
+    public static Builder builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new {@link RemoteConverter} with default configuration. The {@link
-   * org.jodconverter.core.office.OfficeManager} that will be used is the one holden by the {@link
-   * org.jodconverter.core.office.InstalledOfficeManagerHolder} class, if any.
-   *
-   * @return A {@link RemoteConverter} with default configuration.
-   */
-  public static @NonNull RemoteConverter make() {
+    /**
+     * Creates a new {@link RemoteConverter} with default configuration. The {@link
+     * org.jodconverter.core.office.OfficeManager} that will be used is the one holden by the {@link
+     * org.jodconverter.core.office.InstalledOfficeManagerHolder} class, if any.
+     *
+     * @return A {@link RemoteConverter} with default configuration.
+     */
+    @NonNull
+    public static RemoteConverter make() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return builder().build();
-  }
+    /**
+     * Creates a new {@link RemoteConverter} using the specified {@link
+     * org.jodconverter.core.office.OfficeManager} with default configuration.
+     *
+     * @param officeManager The {@link org.jodconverter.core.office.OfficeManager} the converter will
+     *     use to convert document.
+     * @return A {@link RemoteConverter} with default configuration.
+     */
+    @NonNull
+    public static RemoteConverter make(@NonNull final OfficeManager officeManager) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a new {@link RemoteConverter} using the specified {@link
-   * org.jodconverter.core.office.OfficeManager} with default configuration.
-   *
-   * @param officeManager The {@link org.jodconverter.core.office.OfficeManager} the converter will
-   *     use to convert document.
-   * @return A {@link RemoteConverter} with default configuration.
-   */
-  public static @NonNull RemoteConverter make(final @NonNull OfficeManager officeManager) {
-    return builder().officeManager(officeManager).build();
-  }
-
-  private RemoteConverter(
-      final OfficeManager officeManager, final DocumentFormatRegistry formatRegistry) {
-    super(officeManager, formatRegistry);
-  }
-
-  @Override
-  protected @NonNull AbstractConversionJobWithSourceFormatUnspecified convert(
-      final @NonNull AbstractSourceDocumentSpecs source) {
-
-    return new RemoteConversionJobWithSourceFormatUnspecified(source);
-  }
-
-  /** Remote implementation of a conversion job with source format unspecified. */
-  private class RemoteConversionJobWithSourceFormatUnspecified
-      extends AbstractConversionJobWithSourceFormatUnspecified {
-
-    private RemoteConversionJobWithSourceFormatUnspecified(
-        final AbstractSourceDocumentSpecs source) {
-      super(source, RemoteConverter.this.officeManager, RemoteConverter.this.formatRegistry);
+    private RemoteConverter(final OfficeManager officeManager, final DocumentFormatRegistry formatRegistry) {
+        super(officeManager, formatRegistry);
     }
 
     @Override
-    protected @NonNull AbstractConversionJob to(final @NonNull AbstractTargetDocumentSpecs target) {
-
-      return new RemoteConversionJob(source, target);
-    }
-  }
-
-  /** Remote implementation of a conversion job. */
-  private class RemoteConversionJob extends AbstractConversionJob {
-
-    private RemoteConversionJob(
-        final AbstractSourceDocumentSpecs source, final AbstractTargetDocumentSpecs target) {
-      super(source, target);
+    @NonNull
+    protected AbstractConversionJobWithSourceFormatUnspecified convert(@NonNull final AbstractSourceDocumentSpecs source) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    @Override
-    public void doExecute() throws OfficeException {
+    /**
+     * Remote implementation of a conversion job with source format unspecified.
+     */
+    private class RemoteConversionJobWithSourceFormatUnspecified extends AbstractConversionJobWithSourceFormatUnspecified {
 
-      // Create a default conversion task and execute it
-      final RemoteConversionTask task = new RemoteConversionTask(source, target);
-      officeManager.execute(task);
-    }
-  }
-
-  /**
-   * A builder for constructing a {@link RemoteConverter}.
-   *
-   * @see RemoteConverter
-   */
-  public static final class Builder extends AbstractConverterBuilder<Builder> {
-
-    // Private constructor so only RemoteConverter can create an instance of this builder.
-    private Builder() {
-      super();
-    }
-
-    @Override
-    public @NonNull RemoteConverter build() {
-
-      // An office manager is required.
-      OfficeManager manager = officeManager;
-      if (manager == null) {
-        manager = InstalledOfficeManagerHolder.getInstance();
-        if (manager == null) {
-          throw new IllegalStateException(
-              "An office manager is required in order to build a converter.");
+        private RemoteConversionJobWithSourceFormatUnspecified(final AbstractSourceDocumentSpecs source) {
+            super(source, RemoteConverter.this.officeManager, RemoteConverter.this.formatRegistry);
         }
-      }
 
-      // Create the converter
-      return new RemoteConverter(
-          manager,
-          formatRegistry == null ? DefaultDocumentFormatRegistry.getInstance() : formatRegistry);
+        @Override
+        @NonNull
+        protected AbstractConversionJob to(@NonNull final AbstractTargetDocumentSpecs target) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-  }
+
+    /**
+     * Remote implementation of a conversion job.
+     */
+    private class RemoteConversionJob extends AbstractConversionJob {
+
+        private RemoteConversionJob(final AbstractSourceDocumentSpecs source, final AbstractTargetDocumentSpecs target) {
+            super(source, target);
+        }
+
+        @Override
+        public void doExecute() throws OfficeException {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
+
+    /**
+     * A builder for constructing a {@link RemoteConverter}.
+     *
+     * @see RemoteConverter
+     */
+    public static final class Builder extends AbstractConverterBuilder<Builder> {
+
+        // Private constructor so only RemoteConverter can create an instance of this builder.
+        private Builder() {
+            super();
+        }
+
+        @Override
+        @NonNull
+        public RemoteConverter build() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
+    }
 }

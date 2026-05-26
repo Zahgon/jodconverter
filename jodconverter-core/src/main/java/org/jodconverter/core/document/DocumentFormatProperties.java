@@ -17,12 +17,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.document;
 
 import java.util.HashMap;
 import java.util.Map;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
@@ -31,28 +29,33 @@ import org.checkerframework.checker.nullness.qual.NonNull;
  */
 public class DocumentFormatProperties {
 
-  /** Properties applied when loading(opening) a document. */
-  private final Map<String, Object> load = new HashMap<>();
+    /**
+     * Properties applied when loading(opening) a document.
+     */
+    private final Map<String, Object> load = new HashMap<>();
 
-  /** Properties applied when storing(saving) a document for each supported family. */
-  private final Map<DocumentFamily, Map<String, Object>> store = new HashMap<>();
+    /**
+     * Properties applied when storing(saving) a document for each supported family.
+     */
+    private final Map<DocumentFamily, Map<String, Object>> store = new HashMap<>();
 
-  /**
-   * Gets the properties applied when loading(opening) a document.
-   *
-   * @return A map containing the properties.
-   */
-  public @NonNull Map<@NonNull String, @NonNull Object> getLoad() {
-    return load;
-  }
+    /**
+     * Gets the properties applied when loading(opening) a document.
+     *
+     * @return A map containing the properties.
+     */
+    @NonNull
+    public Map<@NonNull String, @NonNull Object> getLoad() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the properties applied when storing(saving) a document for each supported families.
-   *
-   * @return A map containing the properties.
-   */
-  public @NonNull Map<@NonNull DocumentFamily, @NonNull Map<@NonNull String, @NonNull Object>>
-      getStore() {
-    return store;
-  }
+    /**
+     * Gets the properties applied when storing(saving) a document for each supported families.
+     *
+     * @return A map containing the properties.
+     */
+    @NonNull
+    public Map<@NonNull DocumentFamily, @NonNull Map<@NonNull String, @NonNull Object>> getStore() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -17,15 +17,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.job;
 
 import java.io.File;
 import java.util.Optional;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-
 import org.jodconverter.core.document.DocumentFormat;
 import org.jodconverter.core.util.AssertUtils;
 
@@ -36,50 +33,45 @@ import org.jodconverter.core.util.AssertUtils;
  */
 public abstract class AbstractDocumentSpecs implements DocumentSpecs {
 
-  private File file;
-  private DocumentFormat documentFormat;
+    private File file;
 
-  protected AbstractDocumentSpecs() {
-    super();
-  }
+    private DocumentFormat documentFormat;
 
-  protected AbstractDocumentSpecs(final @NonNull File file) {
-    super();
+    protected AbstractDocumentSpecs() {
+        super();
+    }
 
-    AssertUtils.notNull(file, "file must not be null");
+    protected AbstractDocumentSpecs(@NonNull final File file) {
+        super();
+        AssertUtils.notNull(file, "file must not be null");
+        this.file = file;
+    }
 
-    this.file = file;
-  }
+    @Override
+    @NonNull
+    public File getFile() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @NonNull File getFile() {
-    return file;
-  }
+    @Override
+    @Nullable
+    public DocumentFormat getFormat() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @Nullable DocumentFormat getFormat() {
-    return documentFormat;
-  }
+    /**
+     * Sets the {@link DocumentFormat} specification for the document.
+     *
+     * @param documentFormat The document format to set.
+     */
+    /* default */
+    void setDocumentFormat(final DocumentFormat documentFormat) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Sets the {@link DocumentFormat} specification for the document.
-   *
-   * @param documentFormat The document format to set.
-   */
-  /* default */ void setDocumentFormat(final DocumentFormat documentFormat) {
-
-    AssertUtils.notNull(documentFormat, "documentFormat must not be null");
-    this.documentFormat = documentFormat;
-  }
-
-  @Override
-  public @NonNull String toString() {
-    return getClass().getSimpleName()
-        + "{"
-        + "file="
-        + Optional.ofNullable(file).map(File::getName).orElse("null")
-        + ", format="
-        + Optional.ofNullable(documentFormat).map(DocumentFormat::getExtension).orElse("null")
-        + '}';
-  }
+    @Override
+    @NonNull
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

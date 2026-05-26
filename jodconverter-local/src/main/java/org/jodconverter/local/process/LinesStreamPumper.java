@@ -17,44 +17,47 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** Read all lines from an input stream. */
+/**
+ * Read all lines from an input stream.
+ */
 public class LinesStreamPumper extends StreamPumper {
 
-  /** Class that store the lines. */
-  private static class LinesConsumer implements LineConsumer {
+    /**
+     * Class that store the lines.
+     */
+    private static class LinesConsumer implements LineConsumer {
 
-    private final List<String> lines = new ArrayList<>();
+        private final List<String> lines = new ArrayList<>();
 
-    @Override
-    public void consume(final @NonNull String line) {
-      lines.add(line);
+        @Override
+        public void consume(@NonNull final String line) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
-  }
 
-  /**
-   * Creates a new pumper for the specified stream.
-   *
-   * @param stream The input stream to read from.
-   */
-  public LinesStreamPumper(final @NonNull InputStream stream) {
-    super(stream, new LinesConsumer());
-  }
+    /**
+     * Creates a new pumper for the specified stream.
+     *
+     * @param stream The input stream to read from.
+     */
+    public LinesStreamPumper(@NonNull final InputStream stream) {
+        super(stream, new LinesConsumer());
+    }
 
-  /**
-   * Gets the lines read from the stream by this pumper.
-   *
-   * @return The command output lines.
-   */
-  public @NonNull List<@NonNull String> getLines() {
-    return ((LinesConsumer) getConsumer()).lines;
-  }
+    /**
+     * Gets the lines read from the stream by this pumper.
+     *
+     * @return The command output lines.
+     */
+    @NonNull
+    public List<@NonNull String> getLines() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

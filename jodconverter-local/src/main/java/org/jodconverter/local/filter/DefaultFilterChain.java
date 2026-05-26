@@ -17,87 +17,71 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.filter;
 
 import com.sun.star.lang.XComponent;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
-
 import org.jodconverter.core.office.OfficeContext;
 import org.jodconverter.core.office.OfficeException;
 
-/** Default implementation of FilterChain. */
+/**
+ * Default implementation of FilterChain.
+ */
 public class DefaultFilterChain extends AbstractFilterChain {
 
-  private final boolean endsWithRefreshFilter;
+    private final boolean endsWithRefreshFilter;
 
-  /**
-   * Creates a FilterChain without any filters that will always apply a {@link RefreshFilter} at the
-   * end of the chain. Filters can later on be added using {@link #addFilter(Filter)}.
-   */
-  public DefaultFilterChain() {
-    this(true);
-  }
-
-  /**
-   * Creates a FilterChain that will contain the specified filters and will always apply a {@link
-   * RefreshFilter} at the end of the chain.
-   *
-   * @param filters The filters to add to the chain.
-   */
-  public DefaultFilterChain(final @Nullable Filter... filters) {
-    this(true, filters);
-  }
-
-  /**
-   * Creates a FilterChain without any filters. Filters can later on be added using {@link
-   * #addFilter(Filter)}.
-   *
-   * @param endsWithRefreshFilter If {@code true}, a {@link RefreshFilter} will always be applied at
-   *     the end of the chain.
-   */
-  public DefaultFilterChain(final boolean endsWithRefreshFilter) {
-    super();
-
-    this.endsWithRefreshFilter = endsWithRefreshFilter;
-  }
-
-  /**
-   * Creates a FilterChain that will contain the specified filters.
-   *
-   * @param endsWithRefreshFilter If {@code true}, a {@link RefreshFilter} will always be applied at
-   *     the end of the chain.
-   * @param filters The filters to add to the chain.
-   */
-  public DefaultFilterChain(
-      final boolean endsWithRefreshFilter, final @Nullable Filter... filters) {
-    super(filters);
-
-    this.endsWithRefreshFilter = endsWithRefreshFilter;
-  }
-
-  @Override
-  public @NonNull FilterChain copy() {
-    return new DefaultFilterChain(endsWithRefreshFilter, filters.toArray(new Filter[0]));
-  }
-
-  @Override
-  public void doFilter(final @NonNull OfficeContext context, final @NonNull XComponent document)
-      throws OfficeException {
-
-    // Call the RefreshFilter if we are at the end of the chain
-    if (pos == filters.size() && endsWithRefreshFilter) {
-      if (pos == 0) {
-        doFilter(RefreshFilter.LAST_REFRESH, context, document);
-      } else {
-        // Do not execute a final refresh filter if already done by the last executed filter.
-        if (!(filters.get(pos - 1) instanceof RefreshFilter)) {
-          doFilter(RefreshFilter.LAST_REFRESH, context, document);
-        }
-      }
-    } else {
-      super.doFilter(context, document);
+    /**
+     * Creates a FilterChain without any filters that will always apply a {@link RefreshFilter} at the
+     * end of the chain. Filters can later on be added using {@link #addFilter(Filter)}.
+     */
+    public DefaultFilterChain() {
+        this(true);
     }
-  }
+
+    /**
+     * Creates a FilterChain that will contain the specified filters and will always apply a {@link
+     * RefreshFilter} at the end of the chain.
+     *
+     * @param filters The filters to add to the chain.
+     */
+    public DefaultFilterChain(@Nullable final Filter... filters) {
+        this(true, filters);
+    }
+
+    /**
+     * Creates a FilterChain without any filters. Filters can later on be added using {@link
+     * #addFilter(Filter)}.
+     *
+     * @param endsWithRefreshFilter If {@code true}, a {@link RefreshFilter} will always be applied at
+     *     the end of the chain.
+     */
+    public DefaultFilterChain(final boolean endsWithRefreshFilter) {
+        super();
+        this.endsWithRefreshFilter = endsWithRefreshFilter;
+    }
+
+    /**
+     * Creates a FilterChain that will contain the specified filters.
+     *
+     * @param endsWithRefreshFilter If {@code true}, a {@link RefreshFilter} will always be applied at
+     *     the end of the chain.
+     * @param filters The filters to add to the chain.
+     */
+    public DefaultFilterChain(final boolean endsWithRefreshFilter, @Nullable final Filter... filters) {
+        super(filters);
+        this.endsWithRefreshFilter = endsWithRefreshFilter;
+    }
+
+    @Override
+    @NonNull
+    public FilterChain copy() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void doFilter(@NonNull final OfficeContext context, @NonNull final XComponent document) throws OfficeException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

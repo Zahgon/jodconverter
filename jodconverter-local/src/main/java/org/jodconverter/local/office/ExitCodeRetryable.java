@@ -17,47 +17,42 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.office.AbstractRetryable;
 import org.jodconverter.core.office.TemporaryException;
 
-/** Gets the exit code value of an office process. */
+/**
+ * Gets the exit code value of an office process.
+ */
 public class ExitCodeRetryable extends AbstractRetryable<RuntimeException> {
 
-  private int exitCode;
-  private final VerboseProcess process;
+    private int exitCode;
 
-  /**
-   * Creates a new instance of the class for the specified process.
-   *
-   * @param process The process whose exit code is to be retrieved.
-   */
-  public ExitCodeRetryable(final @NonNull VerboseProcess process) {
-    super();
+    private final VerboseProcess process;
 
-    this.process = process;
-  }
-
-  @Override
-  protected void attempt() throws TemporaryException {
-
-    final Integer code = process.getExitCode();
-    if (code == null) {
-      throw new TemporaryException("The process has not yet terminated");
+    /**
+     * Creates a new instance of the class for the specified process.
+     *
+     * @param process The process whose exit code is to be retrieved.
+     */
+    public ExitCodeRetryable(@NonNull final VerboseProcess process) {
+        super();
+        this.process = process;
     }
-    exitCode = code;
-  }
 
-  /**
-   * The exit code of the process.
-   *
-   * @return The exit value of the process. The value 0 indicates normal termination.
-   */
-  public int getExitCode() {
-    return exitCode;
-  }
+    @Override
+    protected void attempt() throws TemporaryException {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * The exit code of the process.
+     *
+     * @return The exit value of the process. The value 0 indicates normal termination.
+     */
+    public int getExitCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

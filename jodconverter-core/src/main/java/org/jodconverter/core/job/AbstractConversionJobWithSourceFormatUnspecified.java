@@ -17,15 +17,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.job;
 
 import java.io.File;
 import java.io.OutputStream;
 import java.util.Objects;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
-
 import org.jodconverter.core.document.DocumentFormat;
 import org.jodconverter.core.document.DocumentFormatRegistry;
 import org.jodconverter.core.office.OfficeManager;
@@ -39,85 +36,63 @@ import org.jodconverter.core.util.FileUtils;
  *
  * @see ConversionJobWithOptionalSourceFormatUnspecified
  */
-public abstract class AbstractConversionJobWithSourceFormatUnspecified
-    implements ConversionJobWithOptionalSourceFormatUnspecified {
+public abstract class AbstractConversionJobWithSourceFormatUnspecified implements ConversionJobWithOptionalSourceFormatUnspecified {
 
-  private static final boolean DEFAULT_CLOSE_STREAM = true;
+    private static final boolean DEFAULT_CLOSE_STREAM = true;
 
-  protected final AbstractSourceDocumentSpecs source;
-  protected final OfficeManager officeManager;
-  protected final DocumentFormatRegistry formatRegistry;
+    protected final AbstractSourceDocumentSpecs source;
 
-  protected AbstractConversionJobWithSourceFormatUnspecified(
-      final @NonNull AbstractSourceDocumentSpecs source,
-      final @NonNull OfficeManager officeManager,
-      final @NonNull DocumentFormatRegistry formatRegistry) {
-    super();
+    protected final OfficeManager officeManager;
 
-    // All arguments are required.
-    AssertUtils.notNull(source, "source must not be null");
-    AssertUtils.notNull(officeManager, "officeManager must not be null");
-    AssertUtils.notNull(formatRegistry, "formatRegistry must not be null");
-    this.source = source;
-    this.officeManager = officeManager;
-    this.formatRegistry = formatRegistry;
-  }
+    protected final DocumentFormatRegistry formatRegistry;
 
-  @Override
-  public @NonNull AbstractConversionJobWithSourceFormatUnspecified as(
-      final @NonNull DocumentFormat format) {
-
-    source.setDocumentFormat(format);
-    return this;
-  }
-
-  @Override
-  public @NonNull AbstractConversionJob to(final @NonNull File target) {
-
-    final TargetDocumentSpecsFromFile specs = new TargetDocumentSpecsFromFile(target);
-    final DocumentFormat format =
-        formatRegistry.getFormatByExtension(
-            Objects.requireNonNull(FileUtils.getExtension(target.getName())));
-    if (format != null) {
-      specs.setDocumentFormat(format);
+    protected AbstractConversionJobWithSourceFormatUnspecified(@NonNull final AbstractSourceDocumentSpecs source, @NonNull final OfficeManager officeManager, @NonNull final DocumentFormatRegistry formatRegistry) {
+        super();
+        // All arguments are required.
+        AssertUtils.notNull(source, "source must not be null");
+        AssertUtils.notNull(officeManager, "officeManager must not be null");
+        AssertUtils.notNull(formatRegistry, "formatRegistry must not be null");
+        this.source = source;
+        this.officeManager = officeManager;
+        this.formatRegistry = formatRegistry;
     }
 
-    return toInternal(specs);
-  }
-
-  @Override
-  public @NonNull AbstractConversionJob to(final @NonNull OutputStream target) {
-
-    return to(target, DEFAULT_CLOSE_STREAM);
-  }
-
-  @Override
-  public @NonNull AbstractConversionJob to(
-      final @NonNull OutputStream target, final boolean closeStream) {
-
-    if (officeManager instanceof TemporaryFileMaker) {
-      return toInternal(
-          new TargetDocumentSpecsFromOutputStream(
-              target, (TemporaryFileMaker) officeManager, closeStream));
+    @Override
+    @NonNull
+    public AbstractConversionJobWithSourceFormatUnspecified as(@NonNull final DocumentFormat format) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    throw new IllegalStateException(
-        "An office manager must implements the TemporaryFileMaker "
-            + "interface in order to be able to convert to OutputStream");
-  }
 
-  /**
-   * Configures the current conversion to write the result using the specified specifications.
-   *
-   * @param target The target specifications to use for the conversion.
-   * @return The current conversion specification.
-   */
-  protected abstract @NonNull AbstractConversionJob to(@NonNull AbstractTargetDocumentSpecs target);
+    @Override
+    @NonNull
+    public AbstractConversionJob to(@NonNull final File target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private AbstractConversionJob toInternal(final AbstractTargetDocumentSpecs target) {
+    @Override
+    @NonNull
+    public AbstractConversionJob to(@NonNull final OutputStream target) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    // No need to validate that the source format is provided. We will let
-    // OOo deal with the detection of the source file format.
+    @Override
+    @NonNull
+    public AbstractConversionJob to(@NonNull final OutputStream target, final boolean closeStream) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return to(target);
-  }
+    /**
+     * Configures the current conversion to write the result using the specified specifications.
+     *
+     * @param target The target specifications to use for the conversion.
+     * @return The current conversion specification.
+     */
+    @NonNull
+    protected abstract AbstractConversionJob to(@NonNull AbstractTargetDocumentSpecs target);
+
+    private AbstractConversionJob toInternal(final AbstractTargetDocumentSpecs target) {
+        // No need to validate that the source format is provided. We will let
+        // OOo deal with the detection of the source file format.
+        return to(target);
+    }
 }

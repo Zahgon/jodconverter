@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.core.office;
 
 import java.util.concurrent.LinkedBlockingQueue;
@@ -26,51 +25,36 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.ReentrantLock;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** A thread pool executor that can be suspended. Only 1 thread is allowed in the pool. */
+/**
+ * A thread pool executor that can be suspended. Only 1 thread is allowed in the pool.
+ */
 public class SuspendableThreadPoolExecutor extends ThreadPoolExecutor {
 
-  private boolean available;
-  private final ReentrantLock suspendLock = new ReentrantLock();
-  private final Condition availableCondition = suspendLock.newCondition();
+    private boolean available;
 
-  /* default */ SuspendableThreadPoolExecutor(final ThreadFactory threadFactory) {
-    super(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>(), threadFactory);
-  }
+    private final ReentrantLock suspendLock = new ReentrantLock();
 
-  @Override
-  protected void beforeExecute(final @NonNull Thread thread, final @NonNull Runnable task) {
-    super.beforeExecute(thread, task);
+    private final Condition availableCondition = suspendLock.newCondition();
 
-    suspendLock.lock();
-    try {
-      while (!available) {
-        availableCondition.await();
-      }
-    } catch (InterruptedException interruptedEx) {
-      thread.interrupt();
-    } finally {
-      suspendLock.unlock();
+    /* default */
+    SuspendableThreadPoolExecutor(final ThreadFactory threadFactory) {
+        super(1, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue<>(), threadFactory);
     }
-  }
 
-  /**
-   * Sets the availability of this executor.
-   *
-   * @param available {@code true} if the executor is available to execute tasks, {@code false}
-   *     otherwise.
-   */
-  public void setAvailable(final boolean available) {
-    suspendLock.lock();
-    try {
-      this.available = available;
-      if (available) {
-        availableCondition.signalAll();
-      }
-    } finally {
-      suspendLock.unlock();
+    @Override
+    protected void beforeExecute(@NonNull final Thread thread, @NonNull final Runnable task) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    /**
+     * Sets the availability of this executor.
+     *
+     * @param available {@code true} if the executor is available to execute tasks, {@code false}
+     *     otherwise.
+     */
+    public void setAvailable(final boolean available) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

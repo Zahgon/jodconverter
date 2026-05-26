@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import java.io.BufferedReader;
@@ -26,65 +25,58 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 import java.util.Objects;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** Read all lines from an input stream. */
+/**
+ * Read all lines from an input stream.
+ */
 public class StreamPumper extends Thread {
 
-  private final InputStream stream;
-  private final LineConsumer consumer;
+    private final InputStream stream;
 
-  /** Provides a function to consume a line read from a stream. */
-  @FunctionalInterface
-  public interface LineConsumer {
+    private final LineConsumer consumer;
 
     /**
-     * Consumes a line read from the input stream.
-     *
-     * @param line The line to consume.
+     * Provides a function to consume a line read from a stream.
      */
-    void consume(@NonNull String line);
-  }
+    @FunctionalInterface
+    public interface LineConsumer {
 
-  /**
-   * Creates a new pumper for the specified stream.
-   *
-   * @param stream The input stream to read from.
-   * @param consumer The consumer of lines read from the input stream.
-   */
-  public StreamPumper(final @NonNull InputStream stream, final @NonNull LineConsumer consumer) {
-    super();
-
-    Objects.requireNonNull(stream, "stream must not be null");
-    Objects.requireNonNull(stream, "consumer must not be null");
-
-    this.stream = stream;
-    this.consumer = consumer;
-    this.setDaemon(true);
-  }
-
-  /**
-   * Gets the consumer of lines read from the input stream.
-   *
-   * @return The consumer.
-   */
-  public @NonNull LineConsumer getConsumer() {
-    return consumer;
-  }
-
-  @Override
-  public void run() {
-
-    try (BufferedReader bufferedReader =
-        new BufferedReader(new InputStreamReader(stream, Charset.defaultCharset()))) {
-      String line = bufferedReader.readLine();
-      while (line != null) {
-        consumer.consume(line);
-        line = bufferedReader.readLine();
-      }
-    } catch (IOException ignored) {
-      // ignored
+        /**
+         * Consumes a line read from the input stream.
+         *
+         * @param line The line to consume.
+         */
+        void consume(@NonNull String line);
     }
-  }
+
+    /**
+     * Creates a new pumper for the specified stream.
+     *
+     * @param stream The input stream to read from.
+     * @param consumer The consumer of lines read from the input stream.
+     */
+    public StreamPumper(@NonNull final InputStream stream, @NonNull final LineConsumer consumer) {
+        super();
+        Objects.requireNonNull(stream, "stream must not be null");
+        Objects.requireNonNull(stream, "consumer must not be null");
+        this.stream = stream;
+        this.consumer = consumer;
+        this.setDaemon(true);
+    }
+
+    /**
+     * Gets the consumer of lines read from the input stream.
+     *
+     * @return The consumer.
+     */
+    @NonNull
+    public LineConsumer getConsumer() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void run() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

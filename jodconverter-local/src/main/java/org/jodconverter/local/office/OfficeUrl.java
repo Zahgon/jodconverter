@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office;
 
 import com.sun.star.lib.uno.helper.UnoUrl;
@@ -43,222 +42,200 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 class OfficeUrl {
 
-  private static final String DEFAULT_HOST = "127.0.0.1";
+    private static final String DEFAULT_HOST = "127.0.0.1";
 
-  private final UnoUrl unoUrl;
+    private final UnoUrl unoUrl;
 
-  /**
-   * Creates an UnoUrl for the specified pipe.
-   *
-   * @param pipeName The pipe name.
-   * @return The created UnoUrl.
-   */
-  /* default */ static UnoUrl pipe(final @NonNull String pipeName) {
-
-    // Here we must use a try catch since OpenOffice and LibreOffice doesn't
-    // have the same UnoUrl.parseUnoUrl signature
-    try {
-      return UnoUrl.parseUnoUrl("pipe,name=" + pipeName + ";urp;StarOffice.ServiceManager");
-    } catch (Exception ex) {
-      throw new IllegalArgumentException(ex);
+    /**
+     * Creates an UnoUrl for the specified pipe.
+     *
+     * @param pipeName The pipe name.
+     * @return The created UnoUrl.
+     */
+    /* default */
+    static UnoUrl pipe(@NonNull final String pipeName) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Creates an UnoUrl for the specified port on host 127.0.0.1.
-   *
-   * @param port The port.
-   * @return The created UnoUrl.
-   */
-  /* default */ static UnoUrl socket(final int port) {
-    return socket(null, port);
-  }
-
-  /**
-   * Creates an UnoUrl for the specified port.
-   *
-   * @param host The host. Uses 127.0.0.1 if null.
-   * @param port The port.
-   * @return The created UnoUrl.
-   */
-  /* default */ static UnoUrl socket(final String host, final int port) {
-
-    final String h = host == null ? DEFAULT_HOST : host;
-    // Here we must use a try catch since OpenOffice and LibreOffice doesn't
-    // have the same UnoUrl.parseUnoUrl signature
-    try {
-      // return UnoUrl.parseUnoUrl(
-      //    "socket,host=" + h + ",port=" + port + ";urp;StarOffice.ServiceManager");
-      return UnoUrl.parseUnoUrl(
-          "socket,host=" + h + ",port=" + port + ",tcpNoDelay=1;urp;StarOffice.ServiceManager");
-    } catch (Exception ex) {
-      throw new IllegalArgumentException(ex);
+    /**
+     * Creates an UnoUrl for the specified port on host 127.0.0.1.
+     *
+     * @param port The port.
+     * @return The created UnoUrl.
+     */
+    /* default */
+    static UnoUrl socket(final int port) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Creates an UnoUrl for the specified websocket url.
-   *
-   * @param url The url.
-   * @return The created UnoUrl.
-   */
-  /* default */ static UnoUrl websocket(final String url) {
-    try {
-      return UnoUrl.parseUnoUrl("uno:websocket,url=" + url + ";urp;StarOffice.ServiceManager");
-    } catch (Exception ex) {
-      throw new IllegalArgumentException(ex);
+    /**
+     * Creates an UnoUrl for the specified port.
+     *
+     * @param host The host. Uses 127.0.0.1 if null.
+     * @param port The port.
+     * @return The created UnoUrl.
+     */
+    /* default */
+    static UnoUrl socket(final String host, final int port) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  /**
-   * Creates an OfficeUrl for the specified websocket url.
-   *
-   * @param url The websocket url.
-   */
-  /* default */ static OfficeUrl createForWebsocket(final String url) {
-    return new OfficeUrl(websocket(url));
-  }
+    /**
+     * Creates an UnoUrl for the specified websocket url.
+     *
+     * @param url The url.
+     * @return The created UnoUrl.
+     */
+    /* default */
+    static UnoUrl websocket(final String url) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates an OfficeUrl for the specified pipe.
-   *
-   * @param pipeName The pipe name.
-   */
-  public OfficeUrl(final @NonNull String pipeName) {
-    unoUrl = pipe(pipeName);
-  }
+    /**
+     * Creates an OfficeUrl for the specified websocket url.
+     *
+     * @param url The websocket url.
+     */
+    /* default */
+    static OfficeUrl createForWebsocket(final String url) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates an OfficeUrl for the specified port on host 127.0.0.1
-   *
-   * @param port The port.
-   */
-  public OfficeUrl(final int port) {
-    this(DEFAULT_HOST, port);
-  }
+    /**
+     * Creates an OfficeUrl for the specified pipe.
+     *
+     * @param pipeName The pipe name.
+     */
+    public OfficeUrl(@NonNull final String pipeName) {
+        unoUrl = pipe(pipeName);
+    }
 
-  /**
-   * Creates an OfficeUrl for the specified port.
-   *
-   * @param host The host, may be null.
-   * @param port The port.
-   */
-  public OfficeUrl(final @Nullable String host, final int port) {
-    unoUrl = socket(host, port);
-  }
+    /**
+     * Creates an OfficeUrl for the specified port on host 127.0.0.1
+     *
+     * @param port The port.
+     */
+    public OfficeUrl(final int port) {
+        this(DEFAULT_HOST, port);
+    }
 
-  /**
-   * Creates an OfficeUrl from a given UnoUrl.
-   *
-   * @param unoUrl The UnoUrl
-   */
-  public OfficeUrl(final @NonNull UnoUrl unoUrl) {
-    this.unoUrl = unoUrl;
-  }
+    /**
+     * Creates an OfficeUrl for the specified port.
+     *
+     * @param host The host, may be null.
+     * @param port The port.
+     */
+    public OfficeUrl(@Nullable final String host, final int port) {
+        unoUrl = socket(host, port);
+    }
 
-  /**
-   * Return the wrapped {@code UnoUrl}.
-   *
-   * @return The created {@code UnoUrl} for this wrapper.
-   */
-  public UnoUrl getUnoUrl() {
-    return unoUrl;
-  }
+    /**
+     * Creates an OfficeUrl from a given UnoUrl.
+     *
+     * @param unoUrl The UnoUrl
+     */
+    public OfficeUrl(@NonNull final UnoUrl unoUrl) {
+        this.unoUrl = unoUrl;
+    }
 
-  /**
-   * Returns the string that should be used as --accept argument when an office process is launched.
-   *
-   * @return The "accept" string.
-   */
-  public String getAcceptString() {
-    return unoUrl.getConnectionAndParametersAsString()
-        + ";"
-        + unoUrl.getProtocolAndParametersAsString()
-        + ";"
-        + unoUrl.getRootOid();
-  }
+    /**
+     * Return the wrapped {@code UnoUrl}.
+     *
+     * @return The created {@code UnoUrl} for this wrapper.
+     */
+    public UnoUrl getUnoUrl() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Returns the raw specification of the connection name and parameters. Encoded characters like
-   * '%41' are not decoded.
-   *
-   * @return The uninterpreted connection name and parameters as string.
-   */
-  public String getConnectString() {
-    return unoUrl.getConnectionAndParametersAsString();
-  }
+    /**
+     * Returns the string that should be used as --accept argument when an office process is launched.
+     *
+     * @return The "accept" string.
+     */
+    public String getAcceptString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return unoUrl.toString();
-  }
+    /**
+     * Returns the raw specification of the connection name and parameters. Encoded characters like
+     * '%41' are not decoded.
+     *
+     * @return The uninterpreted connection name and parameters as string.
+     */
+    public String getConnectString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  //  /**
-  //   * Main entry point of the program used to test this class.
-  //   *
-  //   * @param args program arguments.
-  //   */
-  //  public static void main(final String[] args) {
-  //
-  //    // Here we must use a try catch since OpenOffice and LibreOffice doesn't
-  //    // have the same UnoUrl.parseUnoUrl signature
-  //    try {
-  //      OfficeUrl url = new OfficeUrl(2002);
-  //
-  //      System.out.println("WITH PORT");
-  //      System.out.println(String.format("url.getConnection(): %s", url.getConnection()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getConnectionAndParametersAsString(): %s",
-  //              url.getConnectionAndParametersAsString()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getConnectionParametersAsString(): %s",
-  // url.getConnectionParametersAsString()));
-  //      System.out.println(
-  //          String.format("url.getConnectionParameters(): %s", url.getConnectionParameters()));
-  //      System.out.println(String.format("url.getProtocol(): %s", url.getProtocol()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getProtocolAndParametersAsString(): %s",
-  //              url.getProtocolAndParametersAsString()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getProtocolParametersAsString(): %s", url.getProtocolParametersAsString()));
-  //      System.out.println(
-  //          String.format("url.getProtocolParameters(): %s", url.getProtocolParameters()));
-  //      System.out.println(String.format("url.getRootOid(): %s", url.getRootOid()));
-  //
-  //      System.out.println();
-  //      System.out.println();
-  //
-  //      url = new OfficeUrl("office");
-  //
-  //      System.out.println("WITH PIPE");
-  //      System.out.println(String.format("url.getConnection(): %s", url.getConnection()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getConnectionAndParametersAsString(): %s",
-  //              url.getConnectionAndParametersAsString()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getConnectionParametersAsString(): %s",
-  // url.getConnectionParametersAsString()));
-  //      System.out.println(
-  //          String.format("url.getConnectionParameters(): %s", url.getConnectionParameters()));
-  //      System.out.println(String.format("url.getProtocol(): %s", url.getProtocol()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getProtocolAndParametersAsString(): %s",
-  //              url.getProtocolAndParametersAsString()));
-  //      System.out.println(
-  //          String.format(
-  //              "url.getProtocolParametersAsString(): %s", url.getProtocolParametersAsString()));
-  //      System.out.println(
-  //          String.format("url.getProtocolParameters(): %s", url.getProtocolParameters()));
-  //      System.out.println(String.format("url.getRootOid(): %s", url.getRootOid()));
-  //    } catch (Exception ex) {
-  //      throw new IllegalArgumentException(ex);
-  //    }
-  //  }
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+    //  /**
+    //   * Main entry point of the program used to test this class.
+    //   *
+    //   * @param args program arguments.
+    //   */
+    //  public static void main(final String[] args) {
+    //
+    //    // Here we must use a try catch since OpenOffice and LibreOffice doesn't
+    //    // have the same UnoUrl.parseUnoUrl signature
+    //    try {
+    //      OfficeUrl url = new OfficeUrl(2002);
+    //
+    //      System.out.println("WITH PORT");
+    //      System.out.println(String.format("url.getConnection(): %s", url.getConnection()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getConnectionAndParametersAsString(): %s",
+    //              url.getConnectionAndParametersAsString()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getConnectionParametersAsString(): %s",
+    // url.getConnectionParametersAsString()));
+    //      System.out.println(
+    //          String.format("url.getConnectionParameters(): %s", url.getConnectionParameters()));
+    //      System.out.println(String.format("url.getProtocol(): %s", url.getProtocol()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getProtocolAndParametersAsString(): %s",
+    //              url.getProtocolAndParametersAsString()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getProtocolParametersAsString(): %s", url.getProtocolParametersAsString()));
+    //      System.out.println(
+    //          String.format("url.getProtocolParameters(): %s", url.getProtocolParameters()));
+    //      System.out.println(String.format("url.getRootOid(): %s", url.getRootOid()));
+    //
+    //      System.out.println();
+    //      System.out.println();
+    //
+    //      url = new OfficeUrl("office");
+    //
+    //      System.out.println("WITH PIPE");
+    //      System.out.println(String.format("url.getConnection(): %s", url.getConnection()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getConnectionAndParametersAsString(): %s",
+    //              url.getConnectionAndParametersAsString()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getConnectionParametersAsString(): %s",
+    // url.getConnectionParametersAsString()));
+    //      System.out.println(
+    //          String.format("url.getConnectionParameters(): %s", url.getConnectionParameters()));
+    //      System.out.println(String.format("url.getProtocol(): %s", url.getProtocol()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getProtocolAndParametersAsString(): %s",
+    //              url.getProtocolAndParametersAsString()));
+    //      System.out.println(
+    //          String.format(
+    //              "url.getProtocolParametersAsString(): %s", url.getProtocolParametersAsString()));
+    //      System.out.println(
+    //          String.format("url.getProtocolParameters(): %s", url.getProtocolParameters()));
+    //      System.out.println(String.format("url.getRootOid(): %s", url.getRootOid()));
+    //    } catch (Exception ex) {
+    //      throw new IllegalArgumentException(ex);
+    //    }
+    //  }
 }

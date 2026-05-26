@@ -17,46 +17,40 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.filter;
 
 import com.sun.star.lang.XComponent;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.jodconverter.core.office.OfficeContext;
 
-/** This filter does nothing except calling the next filter in the chain. */
+/**
+ * This filter does nothing except calling the next filter in the chain.
+ */
 public class NoopFilter implements Filter {
 
-  private static final Logger LOGGER = LoggerFactory.getLogger(NoopFilter.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(NoopFilter.class);
 
-  /**
-   * Singleton instance of refresh filter that won't call the next filter in the chain. Use this
-   * filter only when you are sure that it will be used as the last filter in a filter chain.
-   *
-   * @since 4.1.0
-   */
-  public static final NoopFilter NOOP = new NoopFilter();
+    /**
+     * Singleton instance of refresh filter that won't call the next filter in the chain. Use this
+     * filter only when you are sure that it will be used as the last filter in a filter chain.
+     *
+     * @since 4.1.0
+     */
+    public static final NoopFilter NOOP = new NoopFilter();
 
-  /**
-   * Singleton instance of a {@link FilterChain} that will always contain a single {@link
-   * NoopFilter} that won't call the next filter in the chain. If a document is just converted from
-   * a format to another format, this chain should be used.
-   *
-   * @since 4.1.0
-   */
-  public static final FilterChain CHAIN = new UnmodifiableFilterChain(NOOP);
+    /**
+     * Singleton instance of a {@link FilterChain} that will always contain a single {@link
+     * NoopFilter} that won't call the next filter in the chain. If a document is just converted from
+     * a format to another format, this chain should be used.
+     *
+     * @since 4.1.0
+     */
+    public static final FilterChain CHAIN = new UnmodifiableFilterChain(NOOP);
 
-  @Override
-  public void doFilter(
-      final @NonNull OfficeContext context,
-      final @NonNull XComponent document,
-      final @NonNull FilterChain chain)
-      throws Exception {
-
-    LOGGER.debug("Applying the NoopFilter");
-    chain.doFilter(context, document);
-  }
+    @Override
+    public void doFilter(@NonNull final OfficeContext context, @NonNull final XComponent document, @NonNull final FilterChain chain) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

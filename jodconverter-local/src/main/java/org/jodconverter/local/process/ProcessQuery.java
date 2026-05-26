@@ -17,50 +17,54 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.process;
 
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** Contains the required information used to query for a running process. */
+/**
+ * Contains the required information used to query for a running process.
+ */
 public class ProcessQuery {
 
-  private final String command;
-  private final String argument;
+    private final String command;
 
-  /**
-   * Constructs a new instance with the given command and argument.
-   *
-   * @param command The process command.
-   * @param argument The process argument.
-   */
-  public ProcessQuery(final @NonNull String command, final @NonNull String argument) {
-    super();
+    private final String argument;
 
-    this.command = command;
-    this.argument = argument;
-  }
+    /**
+     * Constructs a new instance with the given command and argument.
+     *
+     * @param command The process command.
+     * @param argument The process argument.
+     */
+    public ProcessQuery(@NonNull final String command, @NonNull final String argument) {
+        super();
+        this.command = command;
+        this.argument = argument;
+    }
 
-  /**
-   * Gets the arguments of the process to query.
-   *
-   * @return The process argument.
-   */
-  public @NonNull String getArgument() {
-    return argument;
-  }
+    /**
+     * Gets the arguments of the process to query.
+     *
+     * @return The process argument.
+     */
+    @NonNull
+    public String getArgument() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the command of the process to query.
-   *
-   * @return The process command.
-   */
-  public @NonNull String getCommand() {
-    return command;
-  }
+    /**
+     * Gets the command of the process to query.
+     *
+     * @return The process command.
+     */
+    @NonNull
+    public String getCommand() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @NonNull String toString() {
-    return "ProcessQuery{" + "command='" + command + '\'' + ", argument='" + argument + '\'' + '}';
-  }
+    @Override
+    @NonNull
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

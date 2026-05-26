@@ -17,68 +17,61 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office;
 
 import java.util.Locale;
-
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-/** Contains basic information about the office installation being used. */
+/**
+ * Contains basic information about the office installation being used.
+ */
 public final class OfficeDescriptor {
 
-  private static final String LIBRE_OFFICE = "LibreOffice";
-  private static final String OPEN_OFFICE = "OpenOffice";
+    private static final String LIBRE_OFFICE = "LibreOffice";
 
-  private String product = "???";
-  private boolean useLongOptionNameGnuStyle;
+    private static final String OPEN_OFFICE = "OpenOffice";
 
-  private OfficeDescriptor() {}
+    private String product = "???";
 
-  /**
-   * Creates descriptor from the office installation path.
-   *
-   * @param path The installation path.
-   * @return The descriptor.
-   */
-  public static @NonNull OfficeDescriptor fromExecutablePath(final @NonNull String path) {
+    private boolean useLongOptionNameGnuStyle;
 
-    final OfficeDescriptor desc = new OfficeDescriptor();
-
-    final String lowerPath = path.toLowerCase(Locale.ROOT);
-    if (lowerPath.contains(LIBRE_OFFICE.toLowerCase(Locale.ROOT))) {
-      desc.product = LIBRE_OFFICE;
-      desc.useLongOptionNameGnuStyle = true;
-    } else if (lowerPath.contains(OPEN_OFFICE.toLowerCase(Locale.ROOT))) {
-      desc.product = OPEN_OFFICE;
-      desc.useLongOptionNameGnuStyle = false;
+    private OfficeDescriptor() {
     }
 
-    return desc;
-  }
+    /**
+     * Creates descriptor from the office installation path.
+     *
+     * @param path The installation path.
+     * @return The descriptor.
+     */
+    @NonNull
+    public static OfficeDescriptor fromExecutablePath(@NonNull final String path) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets the product name of the office installation being used.
-   *
-   * @return LibreOffice or OpenOffice or ??? if unknown.
-   */
-  public @NonNull String getProduct() {
-    return product;
-  }
+    /**
+     * Gets the product name of the office installation being used.
+     *
+     * @return LibreOffice or OpenOffice or ??? if unknown.
+     */
+    @NonNull
+    public String getProduct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Gets whether we must use the lone option name GNU style (--) when setting command line options
-   * to start an office instance.
-   *
-   * @return {@code true} to use the lone option name GNU style,{@code false} otherwise.
-   */
-  public boolean useLongOptionNameGnuStyle() {
-    return useLongOptionNameGnuStyle;
-  }
+    /**
+     * Gets whether we must use the lone option name GNU style (--) when setting command line options
+     * to start an office instance.
+     *
+     * @return {@code true} to use the lone option name GNU style,{@code false} otherwise.
+     */
+    public boolean useLongOptionNameGnuStyle() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public @NonNull String toString() {
-    return String.format(
-        "Product: %s - useLongOptionNameGnuStyle: %s", getProduct(), useLongOptionNameGnuStyle());
-  }
+    @Override
+    @NonNull
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

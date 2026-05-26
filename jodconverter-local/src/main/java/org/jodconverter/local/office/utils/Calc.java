@@ -17,7 +17,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 package org.jodconverter.local.office.utils;
 
 import com.sun.star.lang.XComponent;
@@ -31,36 +30,33 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * <p>Inspired by the work of Dr. Andrew Davison from the website <a
  * href="http://fivedots.coe.psu.ac.th/~ad/jlop">Java LibreOffice Programming</a>.
  */
-public final class Calc { // NOPMD - Disable utility class name rule violation
+public final class // NOPMD - Disable utility class name rule violation
+Calc {
 
-  /**
-   * Gets whether the given document is a Spreadsheet document.
-   *
-   * @param document The document to test.
-   * @return {@code true} if the document is a Spreadsheet document, {@code false} otherwise.
-   */
-  public static boolean isCalc(final @NonNull XComponent document) {
-    return Info.isDocumentType(document, Lo.CALC_SERVICE);
-  }
-
-  /**
-   * Casts the given document into a {@link XSpreadsheetDocument}.
-   *
-   * @param document The document to cast.
-   * @return The {@link XSpreadsheetDocument}, or null if the document is not a Spreadsheet
-   *     document.
-   */
-  public static @Nullable XSpreadsheetDocument getCalcDoc(final @Nullable XComponent document) {
-
-    if (document == null) {
-      return null;
+    /**
+     * Gets whether the given document is a Spreadsheet document.
+     *
+     * @param document The document to test.
+     * @return {@code true} if the document is a Spreadsheet document, {@code false} otherwise.
+     */
+    public static boolean isCalc(@NonNull final XComponent document) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    return Lo.qiOptional(XSpreadsheetDocument.class, document).orElse(null);
-  }
+    /**
+     * Casts the given document into a {@link XSpreadsheetDocument}.
+     *
+     * @param document The document to cast.
+     * @return The {@link XSpreadsheetDocument}, or null if the document is not a Spreadsheet
+     *     document.
+     */
+    @Nullable
+    public static XSpreadsheetDocument getCalcDoc(@Nullable final XComponent document) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  // Suppresses default constructor, ensuring non-instantiability.
-  private Calc() {
-    throw new AssertionError("Utility class must not be instantiated");
-  }
+    // Suppresses default constructor, ensuring non-instantiability.
+    private Calc() {
+        throw new AssertionError("Utility class must not be instantiated");
+    }
 }
